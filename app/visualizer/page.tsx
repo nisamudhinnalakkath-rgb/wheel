@@ -83,6 +83,8 @@ export default function VisualizerPage() {
   const selectedAlloy = alloys.find((alloy) => alloy.id === selectedId) || alloys[0];
   const selectedFinish = selectedAlloy.finishes[selectedFinishIndex] || selectedAlloy.finishes[0];
   const selectedWheelIndex = Math.max(0, alloys.findIndex((alloy) => alloy.id === selectedAlloy.id));
+  const selectedDiameter = Number.parseInt(selectedSize, 10) || 18;
+  const wheelScale = selectedDiameter / 18;
 
   function cancelGeneration() {
     requestId.current += 1;
@@ -323,7 +325,7 @@ export default function VisualizerPage() {
             </div>
 
             {mode === "3d" ? <div className="car3d-stage" tabIndex={0} role="img" aria-label={`Interactive 3D-style preview of ${vehicle} with ${selectedAlloy.name} wheels in ${selectedFinish.name}`} onPointerDown={onCarPointerDown} onPointerMove={onCarPointerMove} onPointerUp={onCarPointerUp} onPointerCancel={onCarPointerUp} onKeyDown={onCarKeyDown}>
-              <div className="car3d-grid" /><span className="car3d-label">{vehicle.toUpperCase()} <i>·</i> {selectedSize} BUILD</span><div className="car3d-scene"><div className="car3d-platform"/><div className="car3d-model" style={{ transform: `perspective(1100px) rotateY(${yaw}deg)` }}><div className="car-shape"><div className="car-roof"/><div className="car-window front-window"/><div className="car-window rear-window"/><div className="car-body"/><div className="car-light"/><div className="car-wheel first"><WheelArt variant={selectedWheelIndex} finish={selectedFinish.hex}/></div><div className="car-wheel second"><WheelArt variant={selectedWheelIndex} finish={selectedFinish.hex}/></div></div></div><span className="car3d-hint">DRAG TO ROTATE <i>·</i> ← →</span></div>
+              <div className="car3d-grid" /><span className="car3d-label">{vehicle.toUpperCase()} <i>·</i> {selectedSize} BUILD</span><div className="car3d-scene"><div className="car3d-platform"/><div className="car3d-model" style={{ transform: `perspective(1100px) rotateY(${yaw}deg)` }}><div className="car-shape"><div className="car-roof"/><div className="car-window front-window"/><div className="car-window rear-window"/><div className="car-body"/><div className="car-light"/><div className="car-wheel first" style={{ transform: `scale(${wheelScale})` }}><WheelArt variant={selectedWheelIndex} finish={selectedFinish.hex}/></div><div className="car-wheel second" style={{ transform: `scale(${wheelScale})` }}><WheelArt variant={selectedWheelIndex} finish={selectedFinish.hex}/></div></div></div><span className="car3d-hint">DRAG TO ROTATE <i>·</i> ← →</span></div>
               <div className="car3d-actions"><button onClick={() => setYaw((value) => Math.max(-24, value - 7))} aria-label="Rotate car left">↶</button><button onClick={() => setYaw(0)}>RESET VIEW</button><button onClick={() => setYaw((value) => Math.min(24, value + 7))} aria-label="Rotate car right">↷</button></div>
             </div> : <>
               <div className="ai-photo-stage" onDragOver={(event) => event.preventDefault()} onDrop={onDropPhoto}>
