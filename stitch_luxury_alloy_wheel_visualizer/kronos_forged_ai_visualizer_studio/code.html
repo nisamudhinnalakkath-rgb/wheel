@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Visualizer Studio | Kronos Forged</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'matte-black': '#0A0A0A',
+        'carbon-gray': '#141414',
+        'crimson-red': '#E50914',
+        'on-crimson-red': '#FFFFFF',
+        'crimson-glow': '#FF5447',
+        'metallic-silver': '#C8C6C5',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#930007',
+        'on-primary-container': '#FFDAD5',
+        'surface': '#0A0A0A',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#101010',
+        'surface-container': '#141414',
+        'surface-container-high': '#1C1B1B',
+        'surface-container-highest': '#262626',
+        'on-surface-variant': '#C8C6C5',
+        'outline': '#313030',
+        'outline-variant': '#474646',
+        'success': '#22C55E',
+        'on-success': '#000000',
+        'error': '#FF5449',
+        'on-error': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['48px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .carbon-grid-bg {
+      background-image: linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%),
+                        linear-gradient(-45deg, rgba(255,255,255,0.02) 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.02) 75%),
+                        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.02) 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- CONTEXTUAL STUDIO TOP BAR -->
+    <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <a href="../home/KronosForgedHome.html" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Storefront</span>
+          </a>
+          <div class="h-5 w-px bg-outline"></div>
+          <div class="flex items-center gap-2.5">
+            <span class="font-display text-headline-md uppercase tracking-wider text-on-surface" data-design-text-token="headline-md">AI WHEEL VISUALIZER STUDIO</span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider">
+              <span data-design-text-token="label-md">AI LIVE</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-sm bg-surface-container border border-outline">
+            <span class="material-symbols-outlined text-crimson-glow text-title-md" aria-hidden="true">directions_car</span>
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Porsche 911 GT3 (992)</span>
+          </div>
+          <a href="../wheel-detail/WheelDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider shadow-[0_0_20px_rgba(229,9,20,0.45)] hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Order Fitment • $5,120</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- STUDIO WORKSPACE -->
+    <main class="flex-1 carbon-grid-bg">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT: STUDIO CANVAS & CONTROLS (8 COLS) -->
+        <section class="lg:col-span-8 flex flex-col gap-4">
+          <!-- Upload & Source Toolbar -->
+          <div class="bg-surface-container border border-outline rounded-sm p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md uppercase tracking-wider hover:border-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md text-crimson-glow" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-md">Take Live Photo</span>
+              </button>
+              <label for="studio-file-input" class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md uppercase tracking-wider hover:border-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md text-crimson-glow" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-md">Upload Photo</span>
+                <input id="studio-file-input" type="file" accept="image/*" class="sr-only">
+              </label>
+              <button id="studio-ar-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-surface-container-high border border-primary/70 text-on-surface font-label text-label-md uppercase tracking-wider shadow-[0_0_14px_rgba(229,9,20,0.28)] hover:bg-primary hover:text-on-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md text-crimson-glow" aria-hidden="true">view_in_ar</span>
+                <span id="studio-ar-label" data-design-text-token="label-md">AR View</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Preset:</span>
+              <button type="button" class="px-2.5 py-1 rounded-sm bg-primary/15 border border-primary text-on-surface font-mono text-mono-sm">911 GT3</button>
+              <button type="button" class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">BMW M4</button>
+              <button type="button" class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">Audi RS6</button>
+            </div>
+          </div>
+
+          <!-- Main AI Render Viewport -->
+          <div class="relative aspect-video bg-surface-container-low border border-outline rounded-sm overflow-hidden select-none">
+            <img id="studio-after-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDUhEmwQXCAF5Wcq3X5zpTRTyLnNtcdVU_9Yq1I1q7CCjZXRlEEm_BdRAFMfb4VaOhPWO3oDE8aQD-goBYHkxryZq1TrhU3rGI2UDV-pX8qfbs5_GeINv_exzcZNyjZ8MZJZyWh8w3U4spWPHJo6Alk7ZCyUZmTbtXVSloKgCLlZwffhwnSPYAB0F59gfZCG1sGXTMyEsVx7gKA-CMRJdkzjT6rvutNsiJSrLTB11FZKPqiW2m75hlvEdi_zA" alt="AI rendered vehicle with forged alloy wheels" class="w-full h-full object-cover">
+            <div id="studio-before-wrap" class="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-primary" style="width: 30%;">
+              <img id="studio-before-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDjy-tGNnP_nM42mzGXIijDdjRcJAtIhNMWcgfMqb-3qZLqDCgJ7sw-mVU1AVyjRwrTfV6xcpIp2sE2jN5fufTJQENceuST7EAhj8dYwTCmpdHCFvpBpHV6CfX98YadgS8OxCKBaC4lN14JyUIdapcqWCsubCSZutmzQSU_ndiEXD-E9UuIXGOP8xgrEC-NOsyiyrDp0CmnrMbFXngmf1OWdOqswbhCXx1Yhiv2vbiB20v7PsQQN51kdTj6T_4" alt="Original stock vehicle" class="w-full h-full object-cover max-w-none" style="width: 100%;">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-surface/80 backdrop-blur-md border border-outline font-mono text-mono-sm uppercase text-on-surface" data-design-text-token="mono-sm">BEFORE (STOCK)</span>
+            </div>
+
+            <!-- AR Live Camera Overlay (Hidden by default, activated by AR View toggle) -->
+            <div id="studio-ar-overlay" class="hidden absolute inset-0 z-20 bg-surface/95">
+              <video id="studio-ar-video" autoplay playsinline muted class="w-full h-full object-cover opacity-80"></video>
+              <!-- Corner Viewfinder Reticles -->
+              <div class="pointer-events-none absolute inset-6 border border-primary/40">
+                <div class="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2 border-primary"></div>
+                <div class="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2 border-primary"></div>
+                <div class="absolute -bottom-px -left-px w-5 h-5 border-b-2 border-l-2 border-primary"></div>
+                <div class="absolute -bottom-px -right-px w-5 h-5 border-b-2 border-r-2 border-primary"></div>
+              </div>
+              <!-- AR Top HUD -->
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-surface/85 backdrop-blur-md border border-primary/60">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span class="font-mono text-mono-sm uppercase text-on-surface">AR CAMERA • LIVE WHEEL OVERLAY</span>
+                </div>
+                <button id="studio-ar-exit" type="button" class="px-3 py-1.5 rounded-sm bg-surface/85 backdrop-blur-md border border-outline-variant text-on-surface font-label text-label-md uppercase tracking-wider hover:border-primary">
+                  Exit AR
+                </button>
+              </div>
+              <!-- AR Center Wheel Alignment Prompt -->
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div class="px-4 py-2 rounded-sm bg-surface/80 backdrop-blur-md border border-outline-variant flex items-center gap-2">
+                  <span class="material-symbols-outlined text-crimson-glow text-title-md" aria-hidden="true">center_focus_strong</span>
+                  <span class="font-mono text-mono-sm text-on-surface">Point smartphone camera at your car&#39;s side profile</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top-Right AI Fitment Telemetry HUD -->
+            <div class="absolute top-3 right-3 flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-sm bg-surface/80 backdrop-blur-md border border-outline font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                AXLE LOCK: <span class="text-success">99.4%</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-sm bg-primary/90 backdrop-blur-md font-mono text-mono-sm uppercase text-on-primary" data-design-text-token="mono-sm">
+                <span id="studio-active-wheel">KF-01 MONOBLOCK</span> • <span id="studio-active-size">20&#34;</span>
+              </span>
+            </div>
+
+            <!-- Bottom Glassmorphic Comparison & Export Bar -->
+            <div class="absolute bottom-3 inset-x-3 bg-surface/85 backdrop-blur-md border border-outline rounded-sm px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+                <span class="material-symbols-outlined text-crimson-glow text-title-md" aria-hidden="true">compare</span>
+                <label for="studio-compare-slider" class="font-label text-label-md uppercase tracking-wider text-on-surface shrink-0">Before / After</label>
+                <input id="studio-compare-slider" type="range" min="0" max="100" value="30" class="w-full accent-primary cursor-pointer">
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="studio-toggle-split" type="button" class="px-3 py-1.5 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md uppercase tracking-wider hover:border-on-surface transition-colors">
+                  <span data-design-text-token="label-md">Toggle Split</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md uppercase tracking-wider hover:border-primary transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-md">Download / Share Look</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Axle Fitment Telemetry Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-surface-container border border-outline rounded-sm p-3.5">
+              <span class="block font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Front Fitment</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">20x9.5 ET35</span>
+            </div>
+            <div class="bg-surface-container border border-outline rounded-sm p-3.5">
+              <span class="block font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Rear Fitment</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">20x11.0 ET35</span>
+            </div>
+            <div class="bg-surface-container border border-outline rounded-sm p-3.5">
+              <span class="block font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Caliper Clearance</span>
+              <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">+6.2 mm OK</span>
+            </div>
+            <div class="bg-surface-container border border-outline rounded-sm p-3.5">
+              <span class="block font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Weight Saved</span>
+              <span class="font-mono text-mono-md text-crimson-glow tabular-nums" data-design-text-token="mono-md">-5.6 kg / set</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: INSPECTOR & CONFIGURATION RAIL (4 COLS) -->
+        <aside class="lg:col-span-4 bg-surface-container border border-outline rounded-sm p-5 flex flex-col gap-5">
+          <!-- Category Tabs -->
+          <div role="tablist" aria-label="Wheel series" class="flex flex-wrap gap-1.5 border-b border-outline pb-3">
+            <button role="tab" aria-selected="true" data-filter="all" class="studio-tab px-2.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider">All</button>
+            <button role="tab" aria-selected="false" data-filter="forged" class="studio-tab px-2.5 py-1.5 rounded-sm bg-surface-container-high text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-md uppercase tracking-wider">Forged</button>
+            <button role="tab" aria-selected="false" data-filter="flow-formed" class="studio-tab px-2.5 py-1.5 rounded-sm bg-surface-container-high text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-md uppercase tracking-wider">Flow Formed</button>
+            <button role="tab" aria-selected="false" data-filter="deep-concave" class="studio-tab px-2.5 py-1.5 rounded-sm bg-surface-container-high text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-md uppercase tracking-wider">Deep Concave</button>
+            <button role="tab" aria-selected="false" data-filter="off-road" class="studio-tab px-2.5 py-1.5 rounded-sm bg-surface-container-high text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-md uppercase tracking-wider">Off-Road</button>
+          </div>
+
+          <!-- Wheel Cards -->
+          <div class="grid grid-cols-1 gap-2.5">
+            <div role="option" aria-selected="true" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-wheel-name="KF-01 MONOBLOCK" data-category="forged" class="studio-wheel bg-surface-container-high border-2 border-primary rounded-sm p-3 flex items-center gap-3 cursor-pointer shadow-[0_0_16px_rgba(229,9,20,0.28)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3ZfNxkzudGk951weuVFfBuKlGfRUB6kIrqqjCIDkQWc_Sz-si2WRrrHyrTyNSdrwsKiTipBhoCO0kstF9WymTKCQVfLX7nG56cJUfSOpvr9JaOwJPyLu2LoQjByasmM8x1vB7XelHQeP-FxfYLDaKo2BisUMTzFzgCKx-Ai-w1Xtki-nRtqrSWizPMxCZXeyESrDiGVImFnV8Pu2d1CzKlY8ROptFrC_4XCJsldQfxeDOFw" alt="KF-01 Monoblock" class="w-14 h-14 object-cover rounded-sm border border-outline shrink-0">
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">KF-01 Monoblock</h3>
+                <p class="font-mono text-mono-sm text-crimson-glow tabular-nums truncate" data-design-text-token="mono-sm">18–22&#34; • $1,280</p>
+              </div>
+            </div>
+
+            <div role="option" aria-selected="false" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-wheel-name="KF-02 CONCAVE" data-category="deep-concave" class="studio-wheel bg-surface-container-high border border-outline hover:border-outline-variant rounded-sm p-3 flex items-center gap-3 cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC7uIzlqu1uGgQw5ltk3FQI8iLYRVIE9fKmNz8SdorqENMdUTwKTBQ-ojzrAyzT4AW6lGgRqZ1I8LRvcJt3iSw8GobTkU0sdT4GM-SzqpDzv14l_u3qUCCuqRg2xEXk6VbjdghPIvllCCzfC84xbnPS_dJYqBmp5VrI4llv9FUgDXd9T3-mBF-vv6O1phh-oMb2D8ZbDx9lc5MlH_KgVRc6cH9larz_qZhmwiARrcyeEUjvA" alt="KF-02 Concave" class="w-14 h-14 object-cover rounded-sm border border-outline shrink-0">
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">KF-02 Concave</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums truncate" data-design-text-token="mono-sm">19–22&#34; • $1,450</p>
+              </div>
+            </div>
+
+            <div role="option" aria-selected="false" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-wheel-name="KF-03 FLOW GT" data-category="flow-formed" class="studio-wheel bg-surface-container-high border border-outline hover:border-outline-variant rounded-sm p-3 flex items-center gap-3 cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsm9MujD9pG3w5_tvk2YMolIqvwKhoz_g0i_CNzNkguRKmX3A--qQowAiPTes0NCuRcxsKBL4ZmEYxFSSrB6jgoiDhF7qDgfBEwcnucQ7_anS3gBlZhPTdaPk04ng9dZojqrOdkVgXibaFAnMzg9QZ4QVcsc2dA70m5VpPV16u1psfp91rijiUdB2LH8-vPHqVbAMfZXXQathZGeMlIEMpJUYHyzWy8zAih535q-XDFzJtvTY" alt="KF-03 Flow GT" class="w-14 h-14 object-cover rounded-sm border border-outline shrink-0">
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">KF-03 Flow GT</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums truncate" data-design-text-token="mono-sm">17–21&#34; • $960</p>
+              </div>
+            </div>
+
+            <div role="option" aria-selected="false" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-wheel-name="KF-04 TRAIL X" data-category="off-road" class="studio-wheel bg-surface-container-high border border-outline hover:border-outline-variant rounded-sm p-3 flex items-center gap-3 cursor-pointer">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDw6eBGJ1Uq-TAjl0SXzFAOEIicG8uItVDL5Z_R6H1gDrBeePGs8o3ppoXsqWvxWAokjjHgQ4l_R0FoYjwCEvJ1PNVpxfEMouQBYjcgMosaedqyf-15SwXSuZdFA5DFIkmLcgpvOYWtjPI_W4iFa-HtcPBXb7GVkHdS2h79gXEpnXweNuOeBVtEMpmL5WgM_92l8vLqTwrB8W5E-caSBS0O5lngfc91hUopry37aGZmeyqOWg" alt="KF-04 Trail X" class="w-14 h-14 object-cover rounded-sm border border-outline shrink-0">
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">KF-04 Trail X</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums truncate" data-design-text-token="mono-sm">17–20&#34; • $1,120</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Finish Selector -->
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline">
+            <div>
+              <span class="block font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Finish</span>
+              <span id="studio-finish-label" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Gloss Black</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-finish="Gloss Black" aria-label="Gloss Black" class="studio-swatch w-7 h-7 rounded-full border-2 border-primary ring-2 ring-primary/40" style="background-color: #111111;"></button>
+              <button type="button" data-finish="Matte Bronze" aria-label="Matte Bronze" class="studio-swatch w-7 h-7 rounded-full border border-outline-variant" style="background-color: #7A5C3E;"></button>
+              <button type="button" data-finish="Gunmetal Grey" aria-label="Gunmetal Grey" class="studio-swatch w-7 h-7 rounded-full border border-outline-variant" style="background-color: #4B5056;"></button>
+              <button type="button" data-finish="Brushed Silver" aria-label="Brushed Silver" class="studio-swatch w-7 h-7 rounded-full border border-outline-variant" style="background-color: #C8C6C5;"></button>
+              <button type="button" data-finish="Red Trim" aria-label="Red Trim" class="studio-swatch w-7 h-7 rounded-full border border-outline-variant" style="background-color: #E50914;"></button>
+            </div>
+          </div>
+
+          <!-- Diameter & Stance -->
+          <div class="flex flex-col gap-3 pt-2 border-t border-outline">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Diameter</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-size="18&#34;" class="studio-size px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">18&#34;</button>
+                <button type="button" data-size="19&#34;" class="studio-size px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">19&#34;</button>
+                <button type="button" data-size="20&#34;" class="studio-size px-2.5 py-1 rounded-sm bg-primary/15 border-2 border-primary text-on-surface font-mono text-mono-sm">20&#34;</button>
+                <button type="button" data-size="21&#34;" class="studio-size px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">21&#34;</button>
+                <button type="button" data-size="22&#34;" class="studio-size px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">22&#34;</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Stance Drop</span>
+              <div class="flex gap-1.5">
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">Stock</button>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-primary/15 border-2 border-primary text-on-surface font-mono text-mono-sm">-15mm</button>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">-30mm</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate AI Preview -->
+          <button id="studio-generate-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2.5 bg-primary text-on-primary px-6 py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider shadow-[0_0_28px_rgba(229,9,20,0.55)] hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            <span id="studio-generate-text" data-design-text-token="label-lg">Generate AI Preview</span>
+          </button>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('studio-compare-slider');
+      const beforeWrap = document.getElementById('studio-before-wrap');
+      const toggleBtn = document.getElementById('studio-toggle-split');
+      const activeWheel = document.getElementById('studio-active-wheel');
+      const activeSize = document.getElementById('studio-active-size');
+      const finishLabel = document.getElementById('studio-finish-label');
+
+      if (slider && beforeWrap) {
+        slider.addEventListener('input', function (e) {
+          beforeWrap.style.width = e.target.value + '%';
+        });
+      }
+      if (toggleBtn && slider && beforeWrap) {
+        toggleBtn.addEventListener('click', function () {
+          const next = Number(slider.value) > 10 ? 0 : 50;
+          slider.value = String(next);
+          beforeWrap.style.width = next + '%';
+        });
+      }
+
+      document.querySelectorAll('.studio-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filter = tab.getAttribute('data-filter');
+          document.querySelectorAll('.studio-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'studio-tab px-2.5 py-1.5 rounded-sm bg-surface-container-high text-on-surface-variant border border-outline hover:text-on-surface font-label text-label-md uppercase tracking-wider';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'studio-tab px-2.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider';
+
+          document.querySelectorAll('.studio-wheel').forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+
+      document.querySelectorAll('.studio-wheel').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.studio-wheel').forEach(function (c) {
+            c.setAttribute('aria-selected', 'false');
+            c.className = 'studio-wheel bg-surface-container-high border border-outline hover:border-outline-variant rounded-sm p-3 flex items-center gap-3 cursor-pointer';
+            var p = c.querySelector('p');
+            if (p) p.className = 'font-mono text-mono-sm text-on-surface-variant tabular-nums truncate';
+          });
+          card.setAttribute('aria-selected', 'true');
+          card.className = 'studio-wheel bg-surface-container-high border-2 border-primary rounded-sm p-3 flex items-center gap-3 cursor-pointer shadow-[0_0_16px_rgba(229,9,20,0.28)]';
+          var p = card.querySelector('p');
+          if (p) p.className = 'font-mono text-mono-sm text-crimson-glow tabular-nums truncate';
+          if (activeWheel) activeWheel.textContent = card.getAttribute('data-wheel-name');
+        });
+      });
+
+      document.querySelectorAll('.studio-swatch').forEach(function (swatch) {
+        swatch.addEventListener('click', function () {
+          document.querySelectorAll('.studio-swatch').forEach(function (s) {
+            s.classList.remove('border-2', 'border-primary', 'ring-2', 'ring-primary/40');
+            s.classList.add('border', 'border-outline-variant');
+          });
+          swatch.classList.remove('border', 'border-outline-variant');
+          swatch.classList.add('border-2', 'border-primary', 'ring-2', 'ring-primary/40');
+          if (finishLabel) finishLabel.textContent = swatch.getAttribute('data-finish');
+        });
+      });
+
+      document.querySelectorAll('.studio-size').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.studio-size').forEach(function (b) {
+            b.className = 'studio-size px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm';
+          });
+          btn.className = 'studio-size px-2.5 py-1 rounded-sm bg-primary/15 border-2 border-primary text-on-surface font-mono text-mono-sm';
+          if (activeSize) activeSize.textContent = btn.getAttribute('data-size');
+        });
+      });
+
+      const genBtn = document.getElementById('studio-generate-btn');
+      const genText = document.getElementById('studio-generate-text');
+      if (genBtn && genText) {
+        genBtn.addEventListener('click', function () {
+          genText.textContent = 'Rendering AI Fitment...';
+          setTimeout(function () {
+            genText.textContent = 'Generate AI Preview';
+            if (slider && beforeWrap) {
+              slider.value = '0';
+              beforeWrap.style.width = '0%';
+            }
+          }, 500);
+        });
+      }
+
+      const fileInput = document.getElementById('studio-file-input');
+      const beforeImg = document.getElementById('studio-before-img');
+      if (fileInput && beforeImg) {
+        fileInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (file) beforeImg.src = URL.createObjectURL(file);
+        });
+      }
+
+      const arToggle = document.getElementById('studio-ar-toggle');
+      const arOverlay = document.getElementById('studio-ar-overlay');
+      const arExit = document.getElementById('studio-ar-exit');
+      const arVideo = document.getElementById('studio-ar-video');
+      const arLabel = document.getElementById('studio-ar-label');
+      let arStream = null;
+
+      function setArMode(active) {
+        if (!arOverlay || !arToggle || !arLabel) return;
+        arToggle.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) {
+          arOverlay.classList.remove('hidden');
+          arLabel.textContent = 'AR Active';
+          arToggle.classList.add('bg-primary', 'text-on-primary');
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && arVideo) {
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+              .then(function (stream) {
+                arStream = stream;
+                arVideo.srcObject = stream;
+              })
+              .catch(function () {});
+          }
+        } else {
+          arOverlay.classList.add('hidden');
+          arLabel.textContent = 'AR View';
+          arToggle.classList.remove('bg-primary', 'text-on-primary');
+          if (arStream) {
+            arStream.getTracks().forEach(function (t) { t.stop(); });
+            arStream = null;
+          }
+        }
+      }
+
+      if (arToggle) {
+        arToggle.addEventListener('click', function () {
+          setArMode(arOverlay && arOverlay.classList.contains('hidden'));
+        });
+      }
+      if (arExit) {
+        arExit.addEventListener('click', function () {
+          setArMode(false);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

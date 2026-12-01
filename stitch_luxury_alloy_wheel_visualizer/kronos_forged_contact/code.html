@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let&#39;s Connect | Kronos Forged</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'matte-black': '#0A0A0A',
+        'carbon-gray': '#141414',
+        'crimson-red': '#E50914',
+        'on-crimson-red': '#FFFFFF',
+        'crimson-glow': '#FF5447',
+        'metallic-silver': '#C8C6C5',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#930007',
+        'on-primary-container': '#FFDAD5',
+        'surface': '#0A0A0A',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#101010',
+        'surface-container': '#141414',
+        'surface-container-high': '#1C1B1B',
+        'surface-container-highest': '#262626',
+        'on-surface-variant': '#C8C6C5',
+        'outline': '#313030',
+        'outline-variant': '#474646',
+        'success': '#22C55E',
+        'on-success': '#000000',
+        'error': '#FF5449',
+        'on-error': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['48px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .carbon-grid-bg {
+      background-image: linear-gradient(45deg, rgba(255,255,255,0.025) 25%, transparent 25%),
+                        linear-gradient(-45deg, rgba(255,255,255,0.025) 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.025) 75%),
+                        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.025) 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY NAVIGATION BAR (Exact Shell Parity) -->
+    <header class="sticky top-0 z-50 bg-surface/85 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/KronosForgedHome.html" class="flex items-center gap-3 shrink-0 group">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="text-primary">
+            <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" stroke="currentColor" stroke-width="2" fill="none"></polygon>
+            <circle cx="18" cy="18" r="6" stroke="#FFFFFF" stroke-width="1.75"></circle>
+            <line x1="18" y1="2" x2="18" y2="12" stroke="#FFFFFF" stroke-width="1.5"></line>
+            <line x1="33" y1="26" x2="23" y2="21" stroke="#FFFFFF" stroke-width="1.5"></line>
+            <line x1="3" y1="26" x2="13" y2="21" stroke="#FFFFFF" stroke-width="1.5"></line>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-headline-md tracking-wider uppercase text-on-surface" data-design-text-token="headline-md">KRONOS FORGED</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tracking-widest uppercase" data-design-text-token="mono-sm">PRECISION ALLOYS</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home/KronosForgedHome.html#collections" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Wheels Collection</span>
+          </a>
+          <a href="../visualizer-studio/VisualizerStudio.html" class="inline-flex items-center gap-2 font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-crimson-glow transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">AI Wheel Visualizer</span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider">
+              <span data-design-text-token="label-md">AI LIVE</span>
+            </span>
+          </a>
+          <a href="../wheel-detail/WheelDetail.html#technical-specs" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Fitment Guide</span>
+          </a>
+          <a href="../home/KronosForgedHome.html#collections" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Gallery</span>
+          </a>
+          <a href="#" class="font-label text-label-lg uppercase tracking-wider text-on-surface border-b-2 border-primary pb-1">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search wheels" class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline hover:border-metallic-silver transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+
+          <button type="button" aria-label="Shopping cart, 2 items" class="relative inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline hover:border-metallic-silver transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span id="cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">2</span>
+            </span>
+          </button>
+
+          <a href="../visualizer-studio/VisualizerStudio.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider shadow-[0_0_20px_rgba(229,9,20,0.45)] hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Try On Your Car</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTACT CONTENT -->
+    <main class="flex-1 carbon-grid-bg">
+      <section class="py-14 lg:py-20 border-b border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-10">
+
+          <!-- Page Header -->
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span class="font-mono text-mono-sm uppercase tracking-widest text-crimson-glow" data-design-text-token="mono-sm">Bespoke Fitment &amp; Concierge</span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl uppercase text-on-surface">Let&#39;s Connect</h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Need custom offset engineering, carbon-ceramic brake clearance verification, or dealer allocation? Reach our motorsport fitment specialists directly.
+            </p>
+          </div>
+
+          <!-- Split Contact Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT: Contact Form (7 Cols) -->
+            <div class="lg:col-span-7 bg-surface-container border border-outline rounded-sm p-6 lg:p-8">
+              <form id="contact-form" class="flex flex-col gap-5" onsubmit="event.preventDefault();">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div class="flex flex-col gap-2">
+                    <label for="contact-name" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Name</label>
+                    <input id="contact-name" type="text" required placeholder="Alex Mercer" class="w-full bg-surface-container-low border border-outline rounded-sm px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-0">
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <label for="contact-email" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Email</label>
+                    <input id="contact-email" type="email" required placeholder="alex@motorsport.io" class="w-full bg-surface-container-low border border-outline rounded-sm px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-0">
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <label for="contact-subject" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Subject</label>
+                  <input id="contact-subject" type="text" required placeholder="Custom 20x11 ET35 Fitment Inquiry — 911 GT3" class="w-full bg-surface-container-low border border-outline rounded-sm px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-0">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <label for="contact-message" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Message</label>
+                  <textarea id="contact-message" rows="5" required placeholder="Share your vehicle year, make, model, brake package, and preferred wheel finish..." class="w-full bg-surface-container-low border border-outline rounded-sm px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-0 resize-none"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  <button id="btn-send-message" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-2.5 bg-primary text-on-primary px-7 py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider shadow-[0_0_24px_rgba(229,9,20,0.5)] hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+                    <span id="send-btn-text" data-design-text-token="label-lg">Send Message</span>
+                  </button>
+                  <span id="contact-status" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Avg. engineering response: &lt; 2 hours</span>
+                </div>
+              </form>
+            </div>
+
+            <!-- RIGHT: Company Contact Details & Socials (5 Cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+              <div class="bg-surface-container border border-outline rounded-sm p-6 lg:p-8 flex flex-col gap-6">
+                <div>
+                  <span class="font-mono text-mono-sm uppercase tracking-widest text-crimson-glow" data-design-text-token="mono-sm">Direct Channels</span>
+                  <h2 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Kronos Forged HQ</h2>
+                </div>
+
+                <div class="flex flex-col gap-5">
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface shrink-0">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+                    </div>
+                    <div>
+                      <span class="block font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Email</span>
+                      <a href="mailto:concierge@kronosforged.com" class="font-mono text-mono-md text-on-surface hover:text-crimson-glow transition-colors" data-design-text-token="mono-md">concierge@kronosforged.com</a>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface shrink-0">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+                    </div>
+                    <div>
+                      <span class="block font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Phone</span>
+                      <a href="tel:+13105550194" class="font-mono text-mono-md text-on-surface hover:text-crimson-glow transition-colors tabular-nums" data-design-text-token="mono-md">+1 (310) 555-0194</a>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface shrink-0">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+                    </div>
+                    <div>
+                      <span class="block font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Showroom &amp; Forging Lab</span>
+                      <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">4820 Carbon Way, Suite 100<br>Torrance, CA 90501</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Social Media Icons in Crisp White with Subtle Silver Borders -->
+                <div class="pt-5 border-t border-outline flex flex-col gap-3">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Follow Kronos Forged</span>
+                  <div class="flex items-center gap-3">
+                    <a href="#" aria-label="Instagram" class="w-11 h-11 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-crimson-glow flex items-center justify-center transition-colors duration-state-change">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                      </svg>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="w-11 h-11 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-crimson-glow flex items-center justify-center transition-colors duration-state-change">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+                        <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"></polygon>
+                      </svg>
+                    </a>
+                    <a href="#" aria-label="X" class="w-11 h-11 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-crimson-glow flex items-center justify-center transition-colors duration-state-change">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M4 4l16 16M20 4L4 20"></path>
+                      </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="w-11 h-11 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-crimson-glow flex items-center justify-center transition-colors duration-state-change">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="2"></rect>
+                        <line x1="7" y1="10" x2="7" y2="17"></line>
+                        <circle cx="7" cy="7" r="1" fill="currentColor" stroke="none"></circle>
+                        <path d="M11 17v-4a3 3 0 0 1 6 0v4"></path>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Studio Hours Card -->
+              <div class="bg-surface-container border border-outline rounded-sm p-5 flex items-center justify-between gap-4">
+                <div>
+                  <span class="block font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Showroom Hours</span>
+                  <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Mon–Sat • 09:00 – 18:00 PST</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-sm bg-success/15 border border-success/40 font-mono text-mono-sm text-success" data-design-text-token="mono-sm">OPEN NOW</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER (Exact Shell Parity) -->
+    <footer id="footer" class="bg-surface-container-low border-t border-outline">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <span class="font-display text-headline-md uppercase tracking-wider text-on-surface" data-design-text-token="headline-md">KRONOS FORGED</span>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+            Precision-machined aerospace-grade forged alloy wheels engineered for supercars, track builds, and luxury performance vehicles.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="px-3 py-1.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-mono text-mono-sm transition-colors duration-state-change">IG</a>
+            <a href="#" class="px-3 py-1.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-mono text-mono-sm transition-colors duration-state-change">YT</a>
+            <a href="#" class="px-3 py-1.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-mono text-mono-sm transition-colors duration-state-change">X</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Quick Links</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+            <li><a href="../home/KronosForgedHome.html#collections" class="hover:text-on-surface transition-colors">Wheels Collection</a></li>
+            <li><a href="../visualizer-studio/VisualizerStudio.html" class="hover:text-on-surface transition-colors">AI Wheel Visualizer</a></li>
+            <li><a href="../wheel-detail/WheelDetail.html#technical-specs" class="hover:text-on-surface transition-colors">Fitment Guide</a></li>
+            <li><a href="../home/KronosForgedHome.html#collections" class="hover:text-on-surface transition-colors">Warranty &amp; Spec Sheet</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Fitment Directory</h3>
+          <div class="grid grid-cols-2 gap-2 font-body text-body-sm text-on-surface-variant">
+            <a href="../visualizer-studio/VisualizerStudio.html" class="hover:text-crimson-glow transition-colors">BMW M-Series</a>
+            <a href="../visualizer-studio/VisualizerStudio.html" class="hover:text-crimson-glow transition-colors">Audi RS / R8</a>
+            <a href="../visualizer-studio/VisualizerStudio.html" class="hover:text-crimson-glow transition-colors">Mercedes-AMG</a>
+            <a href="../visualizer-studio/VisualizerStudio.html" class="hover:text-crimson-glow transition-colors">Porsche 911 / GT</a>
+            <a href="../visualizer-studio/VisualizerStudio.html" class="hover:text-crimson-glow transition-colors">Lamborghini</a>
+            <a href="../visualizer-studio/VisualizerStudio.html" class="hover:text-crimson-glow transition-colors">Ferrari</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Drop Alerts &amp; Track Days</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Get notified on limited forged runs and new AI fitment releases.</p>
+          <form class="flex gap-2" onsubmit="event.preventDefault();">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" placeholder="driver@domain.com" class="flex-1 min-w-0 bg-surface-container border border-outline rounded-sm px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+            <button type="submit" class="px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider hover:bg-primary-container transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-md">Join</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="border-t border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-mono-sm text-on-surface-variant">
+          <span>© 2026 KRONOS FORGED WHEELS. ALL RIGHTS RESERVED.</span>
+          <span>ISO 9001 • JWL / VIA CERTIFIED</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('contact-form');
+      const btnText = document.getElementById('send-btn-text');
+      const status = document.getElementById('contact-status');
+      if (form && btnText && status) {
+        form.addEventListener('submit', function () {
+          btnText.textContent = 'Message Sent';
+          status.textContent = 'Inquiry received — specialist assigned.';
+          status.className = 'font-mono text-mono-sm text-success';
+          setTimeout(function () {
+            btnText.textContent = 'Send Message';
+          }, 2500);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

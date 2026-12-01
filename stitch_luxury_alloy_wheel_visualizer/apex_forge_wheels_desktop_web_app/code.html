@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Forge Wheels — AI Wheel Visualizer &amp; Performance Alloys</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#930007',
+        'on-primary-container': '#FFDAD5',
+        'crimson-glow': '#FF5447',
+        'surface': '#08080A',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#121216',
+        'surface-container': '#19191F',
+        'surface-container-high': '#22222A',
+        'on-surface-variant': '#A1A1AA',
+        'metallic-highlight': '#D4D4D8',
+        'outline': '#2A2A35',
+        'outline-variant': '#3F3F4E',
+        'success': '#22C55E',
+        'on-success': '#000000',
+        'warning': '#FACC15',
+        'on-warning': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="#" class="flex items-center gap-3 shrink-0">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <polygon points="18,2 34,18 18,34 2,18" stroke="#E50914" stroke-width="2" fill="#19191F"></polygon>
+            <circle cx="18" cy="18" r="6" stroke="#D4D4D8" stroke-width="1.75"></circle>
+            <line x1="18" y1="5" x2="18" y2="12" stroke="#D4D4D8" stroke-width="1.5"></line>
+            <line x1="31" y1="18" x2="24" y2="18" stroke="#D4D4D8" stroke-width="1.5"></line>
+            <line x1="5" y1="18" x2="12" y2="18" stroke="#D4D4D8" stroke-width="1.5"></line>
+          </svg>
+          <span class="font-display text-headline-md uppercase tracking-wider text-on-surface">APEX FORGE</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#visualizer" class="font-label text-label-lg text-on-surface hover:text-crimson-glow transition-colors">AI Visualizer</a>
+          <a href="#fitment-tools" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Fitment Finder</a>
+          <a href="#catalog" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Wheels</a>
+          <a href="#builds" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Customer Builds</a>
+          <a href="#dealers" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Dealer &amp; Fitment</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" aria-label="Search wheels" class="w-10 h-10 rounded bg-surface-container border border-outline text-on-surface hover:border-metallic-highlight flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+          <button type="button" aria-label="Cart, 2 items" class="relative w-10 h-10 rounded bg-surface-container border border-outline text-on-surface hover:border-metallic-highlight flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span id="apex-cart-badge" class="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center tabular-nums">2</span>
+          </button>
+          <a href="#visualizer" class="hidden sm:inline-flex items-center justify-center bg-primary text-on-primary px-5 py-2.5 rounded font-label text-label-lg shadow-[0_0_24px_rgba(229,9,20,0.45)] hover:bg-primary-container transition-colors">
+            Try On Your Car
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HERO SECTION -->
+      <section class="relative overflow-hidden border-b border-outline">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw7kgpYp2uhmUrLagMf8MXCQ7GeiSLMOnn0bV7N5cJeJ1XTY4UJwB_h-MeJUihFXqVQgGP5I-ZCpo6-XAehLdVukXOXMPgO1-Zd9d3u54vo4vA2CMnol3H_qQc19q0hDCcfzuX8Cgswq-y941FlFhX4qAOBLetTqXKcL-NSfsRlxWFunQ5vm5f5klBN9CRCbnlF5x_ZrYbWIMjk2P39W1Fi9Zcw1vS_AdWFqTTRjz2niAxS9NuKZsdRJk" alt="Performance car fitted with black and red-accented alloy wheels" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/85 to-surface/25"></div>
+        </div>
+        <div class="relative z-10 max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-20 lg:py-28">
+          <div class="max-w-2xl flex flex-col gap-6">
+            <span class="self-start px-3 py-1 rounded bg-surface-container/80 backdrop-blur-md border border-primary/60 font-mono text-mono-sm uppercase text-on-surface">
+              LIVE CAMERA &amp; AI FITMENT STUDIO
+            </span>
+            <h1 class="font-display text-display-xl uppercase text-on-surface text-balance">
+              SEE THE STANCE BEFORE IT HITS THE ASPHALT.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-xl">
+              Snap a live photo or pick one from your gallery/folder, preview AI-fitted alloy wheels on your car, and verify exact fitment in seconds.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#visualizer" class="inline-flex items-center gap-2.5 bg-primary text-on-primary px-6 py-3.5 rounded font-label text-label-lg shadow-[0_0_24px_rgba(229,9,20,0.45)] hover:bg-primary-container transition-colors">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+                <span>Launch AI Wheel Visualizer</span>
+              </a>
+              <a href="#fitment-tools" class="inline-flex items-center gap-2 bg-surface/70 backdrop-blur-md text-on-surface border border-metallic-highlight px-6 py-3.5 rounded font-label text-label-lg hover:bg-surface-container transition-colors">
+                <span>Find Exact Car Fitment</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI WHEEL VISUALIZER STUDIO -->
+      <section id="visualizer" class="py-section border-b border-outline bg-surface-container-low">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-sm uppercase tracking-wider text-crimson-glow">Core Studio</span>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">AI WHEEL VISUALIZER STUDIO</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md">
+              Capture live, upload from your device, test rolling motion blur, and dial in brake caliper contrast.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- LEFT PANEL: Car Capture, Upload & AI Preview Canvas (7 Cols) -->
+            <div class="lg:col-span-7 bg-surface-container border border-outline rounded p-5 flex flex-col gap-4">
+              <!-- Input Controls -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md text-crimson-glow" aria-hidden="true">photo_camera</span>
+                    <span>Take Photo (Live Camera)</span>
+                  </button>
+                  <label for="apex-file-upload" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md text-crimson-glow" aria-hidden="true">upload_file</span>
+                    <span>Choose from Gallery / Folder</span>
+                    <input id="apex-file-upload" type="file" accept="image/*" class="sr-only">
+                  </label>
+                </div>
+                <button id="motion-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-low border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">motion_blur</span>
+                  <span id="motion-label">Rolling Preview: OFF</span>
+                </button>
+              </div>
+
+              <!-- Preview Canvas -->
+              <div class="relative aspect-video bg-surface border border-outline rounded overflow-hidden select-none">
+                <img id="apex-after-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDUhEmwQXCAF5Wcq3X5zpTRTyLnNtcdVU_9Yq1I1q7CCjZXRlEEm_BdRAFMfb4VaOhPWO3oDE8aQD-goBYHkxryZq1TrhU3rGI2UDV-pX8qfbs5_GeINv_exzcZNyjZ8MZJZyWh8w3U4spWPHJo6Alk7ZCyUZmTbtXVSloKgCLlZwffhwnSPYAB0F59gfZCG1sGXTMyEsVx7gKA-CMRJdkzjT6rvutNsiJSrLTB11FZKPqiW2m75hlvEdi_zA" alt="AI fitted alloy wheels preview" class="w-full h-full object-cover">
+                <div id="apex-before-wrap" class="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-primary" style="width: 35%;">
+                  <img id="apex-before-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDjy-tGNnP_nM42mzGXIijDdjRcJAtIhNMWcgfMqb-3qZLqDCgJ7sw-mVU1AVyjRwrTfV6xcpIp2sE2jN5fufTJQENceuST7EAhj8dYwTCmpdHCFvpBpHV6CfX98YadgS8OxCKBaC4lN14JyUIdapcqWCsubCSZutmzQSU_ndiEXD-E9UuIXGOP8xgrEC-NOsyiyrDp0CmnrMbFXngmf1OWdOqswbhCXx1Yhiv2vbiB20v7PsQQN51kdTj6T_4" alt="Stock vehicle" class="w-full h-full object-cover max-w-none" style="width: 100%;">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface/85 backdrop-blur-md border border-outline font-mono text-mono-sm text-on-surface">BEFORE</span>
+                </div>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-primary text-on-primary font-mono text-mono-sm">
+                  <span id="apex-active-wheel">AF-01 FORGED</span> • <span id="apex-active-size">20&#34;</span>
+                </span>
+
+                <!-- Bottom Slider Bar -->
+                <div class="absolute bottom-3 inset-x-3 bg-surface/85 backdrop-blur-md border border-outline rounded px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+                    <label for="apex-slider" class="font-label text-label-md text-on-surface shrink-0">Before / After</label>
+                    <input id="apex-slider" type="range" min="0" max="100" value="35" class="w-full accent-primary cursor-pointer">
+                  </div>
+                  <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+                    <span>Download / Share</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Caliper Switcher & AI Generate -->
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-label text-label-md text-on-surface-variant">Brake Caliper:</span>
+                  <button type="button" aria-label="Crimson Red Caliper" class="w-6 h-6 rounded-full border-2 border-on-surface" style="background-color: #E50914;"></button>
+                  <button type="button" aria-label="Racing Yellow Caliper" class="w-6 h-6 rounded-full border border-outline-variant" style="background-color: #FACC15;"></button>
+                  <button type="button" aria-label="Gloss Black Caliper" class="w-6 h-6 rounded-full border border-outline-variant" style="background-color: #111111;"></button>
+                  <button type="button" aria-label="Electric Green Caliper" class="w-6 h-6 rounded-full border border-outline-variant" style="background-color: #22C55E;"></button>
+                </div>
+                <button id="apex-gen-btn" type="button" class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded font-label text-label-lg shadow-[0_0_24px_rgba(229,9,20,0.45)] hover:bg-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+                  <span id="apex-gen-text">AI Generate Preview</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT PANEL: Alloy Selection & Tuning Controls (5 Cols) -->
+            <div class="lg:col-span-5 bg-surface-container border border-outline rounded p-5 flex flex-col gap-5">
+              <!-- Category Tabs -->
+              <div role="tablist" aria-label="Wheel categories" class="flex flex-wrap gap-1.5 border-b border-outline pb-3">
+                <button role="tab" aria-selected="true" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">All</button>
+                <button role="tab" aria-selected="false" class="px-3 py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md">Forged</button>
+                <button role="tab" aria-selected="false" class="px-3 py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md">Flow Formed</button>
+                <button role="tab" aria-selected="false" class="px-3 py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md">Deep Concave</button>
+                <button role="tab" aria-selected="false" class="px-3 py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md">Off-Road</button>
+              </div>
+
+              <!-- Finish Swatches -->
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant">Finish: <strong class="text-on-surface">Gloss Black</strong></span>
+                <div class="flex items-center gap-2">
+                  <button type="button" aria-label="Gloss Black" class="w-6 h-6 rounded-full border-2 border-primary" style="background-color: #111111;"></button>
+                  <button type="button" aria-label="Matte Bronze" class="w-6 h-6 rounded-full border border-outline-variant" style="background-color: #7A5C3E;"></button>
+                  <button type="button" aria-label="Gunmetal" class="w-6 h-6 rounded-full border border-outline-variant" style="background-color: #4B5056;"></button>
+                  <button type="button" aria-label="Machined Silver" class="w-6 h-6 rounded-full border border-outline-variant" style="background-color: #D4D4D8;"></button>
+                  <button type="button" aria-label="Red Milled" class="w-6 h-6 rounded-full border border-outline-variant" style="background-color: #E50914;"></button>
+                </div>
+              </div>
+
+              <!-- Wheel Size Selector 16"-22" -->
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-surface-variant">Wheel Size</span>
+                <div class="grid grid-cols-7 gap-1.5">
+                  <button type="button" class="py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">16&#34;</button>
+                  <button type="button" class="py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">17&#34;</button>
+                  <button type="button" class="py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">18&#34;</button>
+                  <button type="button" class="py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">19&#34;</button>
+                  <button type="button" class="py-1.5 rounded bg-primary/15 border-2 border-primary text-on-surface font-mono text-mono-sm">20&#34;</button>
+                  <button type="button" class="py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">21&#34;</button>
+                  <button type="button" class="py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-mono-sm">22&#34;</button>
+                </div>
+              </div>
+
+              <!-- Selectable Wheel Cards -->
+              <div class="grid grid-cols-1 gap-2.5">
+                <div class="bg-surface-container-high border-2 border-primary rounded p-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3ZfNxkzudGk951weuVFfBuKlGfRUB6kIrqqjCIDkQWc_Sz-si2WRrrHyrTyNSdrwsKiTipBhoCO0kstF9WymTKCQVfLX7nG56cJUfSOpvr9JaOwJPyLu2LoQjByasmM8x1vB7XelHQeP-FxfYLDaKo2BisUMTzFzgCKx-Ai-w1Xtki-nRtqrSWizPMxCZXeyESrDiGVImFnV8Pu2d1CzKlY8ROptFrC_4XCJsldQfxeDOFw" alt="AF-01 Forged" class="w-14 h-14 rounded object-cover border border-outline shrink-0">
+                    <div class="min-w-0">
+                      <h3 class="font-title text-title-md text-on-surface truncate">AF-01 Monoblock</h3>
+                      <span class="font-mono text-mono-sm text-crimson-glow tabular-nums">$1,280</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-md shrink-0">Applied</span>
+                </div>
+
+                <div class="bg-surface-container-low border border-outline hover:border-outline-variant rounded p-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC7uIzlqu1uGgQw5ltk3FQI8iLYRVIE9fKmNz8SdorqENMdUTwKTBQ-ojzrAyzT4AW6lGgRqZ1I8LRvcJt3iSw8GobTkU0sdT4GM-SzqpDzv14l_u3qUCCuqRg2xEXk6VbjdghPIvllCCzfC84xbnPS_dJYqBmp5VrI4llv9FUgDXd9T3-mBF-vv6O1phh-oMb2D8ZbDx9lc5MlH_KgVRc6cH9larz_qZhmwiARrcyeEUjvA" alt="AF-02 Concave" class="w-14 h-14 rounded object-cover border border-outline shrink-0">
+                    <div class="min-w-0">
+                      <h3 class="font-title text-title-md text-on-surface truncate">AF-02 Deep Concave</h3>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">$1,450</span>
+                    </div>
+                  </div>
+                  <button type="button" class="px-2.5 py-1 rounded border border-outline-variant text-on-surface font-label text-label-md hover:border-primary shrink-0">Apply to Car</button>
+                </div>
+
+                <div class="bg-surface-container-low border border-outline hover:border-outline-variant rounded p-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsm9MujD9pG3w5_tvk2YMolIqvwKhoz_g0i_CNzNkguRKmX3A--qQowAiPTes0NCuRcxsKBL4ZmEYxFSSrB6jgoiDhF7qDgfBEwcnucQ7_anS3gBlZhPTdaPk04ng9dZojqrOdkVgXibaFAnMzg9QZ4QVcsc2dA70m5VpPV16u1psfp91rijiUdB2LH8-vPHqVbAMfZXXQathZGeMlIEMpJUYHyzWy8zAih535q-XDFzJtvTY" alt="AF-03 Flow GT" class="w-14 h-14 rounded object-cover border border-outline shrink-0">
+                    <div class="min-w-0">
+                      <h3 class="font-title text-title-md text-on-surface truncate">AF-03 Flow GT</h3>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">$960</span>
+                    </div>
+                  </div>
+                  <button type="button" class="px-2.5 py-1 rounded border border-outline-variant text-on-surface font-label text-label-md hover:border-primary shrink-0">Apply to Car</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SMART CAR FITMENT FINDER & TYRE PLUS-SIZING CALCULATOR -->
+      <section id="fitment-tools" class="py-section border-b border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          <!-- Smart Car Fitment Finder -->
+          <div class="bg-surface-container border border-outline rounded p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-sm uppercase text-crimson-glow">Zero-Guesswork Spec Match</span>
+              <h2 class="font-headline text-headline-md uppercase text-on-surface">Smart Car Fitment Finder</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <select aria-label="Car Make" class="bg-surface-container-low border border-outline rounded px-3 py-2.5 font-body text-body-md text-on-surface">
+                <option>BMW</option><option>Porsche</option><option>Audi</option><option>Mercedes-AMG</option>
+              </select>
+              <select aria-label="Car Model" class="bg-surface-container-low border border-outline rounded px-3 py-2.5 font-body text-body-md text-on-surface">
+                <option>M3 / M4 (G80)</option><option>911 GT3</option><option>RS6 Avant</option>
+              </select>
+              <select aria-label="Model Year" class="bg-surface-container-low border border-outline rounded px-3 py-2.5 font-body text-body-md text-on-surface">
+                <option>2024</option><option>2023</option><option>2022</option>
+              </select>
+              <select aria-label="Trim" class="bg-surface-container-low border border-outline rounded px-3 py-2.5 font-body text-body-md text-on-surface">
+                <option>Competition</option><option>Base</option><option>Track Pack</option>
+              </select>
+            </div>
+            <div class="bg-surface-container-low border border-outline rounded p-4 grid grid-cols-3 gap-3">
+              <div>
+                <span class="block font-label text-label-md text-on-surface-variant">PCD</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums">5x112</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-md text-on-surface-variant">Offset</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums">ET20</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-md text-on-surface-variant">Center Bore</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums">66.6 mm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tyre Plus-Sizing & Speedometer Error Calculator -->
+          <div class="bg-surface-container border border-outline rounded p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-sm uppercase text-crimson-glow">Rolling Diameter Check</span>
+              <h2 class="font-headline text-headline-md uppercase text-on-surface">Tyre Plus-Sizing &amp; Speedo Calculator</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="stock-tyre" class="block font-label text-label-md text-on-surface-variant pb-1">Current Tyre</label>
+                <input id="stock-tyre" type="text" value="275/35 R19" class="w-full bg-surface-container-low border border-outline rounded px-3 py-2.5 font-mono text-mono-sm text-on-surface">
+              </div>
+              <div>
+                <label for="new-tyre" class="block font-label text-label-md text-on-surface-variant pb-1">New Alloy Tyre</label>
+                <input id="new-tyre" type="text" value="285/30 R20" class="w-full bg-surface-container-low border border-outline rounded px-3 py-2.5 font-mono text-mono-sm text-on-surface">
+              </div>
+            </div>
+            <div class="bg-surface-container-low border border-outline rounded p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="block font-label text-label-md text-on-surface-variant">Diameter Change</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums">+0.52% (+3.5 mm)</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-md text-on-surface-variant">Speedo Error @ 100 km/h</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums">100.5 km/h</span>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-success/15 border border-success/40 font-mono text-mono-sm text-success">CLEARS ARCH</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALLOY CATALOG & 360° VIEW (4-Column Grid) -->
+      <section id="catalog" class="py-section border-b border-outline bg-surface-container-low">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-sm uppercase tracking-wider text-crimson-glow">Engineered Catalog</span>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">ALLOY CATALOG &amp; 360° VIEW</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">No-Cost EMI &amp; instant old-wheel exchange valuation on every set.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- Card 1 -->
+            <article class="h-full bg-surface-container border border-outline rounded overflow-hidden flex flex-col justify-between">
+              <div class="aspect-square relative bg-surface-container-low border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3ZfNxkzudGk951weuVFfBuKlGfRUB6kIrqqjCIDkQWc_Sz-si2WRrrHyrTyNSdrwsKiTipBhoCO0kstF9WymTKCQVfLX7nG56cJUfSOpvr9JaOwJPyLu2LoQjByasmM8x1vB7XelHQeP-FxfYLDaKo2BisUMTzFzgCKx-Ai-w1Xtki-nRtqrSWizPMxCZXeyESrDiGVImFnV8Pu2d1CzKlY8ROptFrC_4XCJsldQfxeDOFw" alt="AF-01 Monoblock" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface/85 backdrop-blur-md border border-outline font-mono text-mono-sm text-on-surface">360° Spin</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-headline text-headline-md uppercase text-on-surface">AF-01 Forged</h3>
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums">$1,280</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-crimson-glow">EMI $106/mo • Exchange -$240</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Forged • 5x112 • ET35 • 8.4 kg</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" class="py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:border-on-surface">360° View</button>
+                    <a href="#visualizer" class="py-2 rounded border border-outline-variant text-on-surface font-label text-label-md text-center hover:border-primary">Try in AI</a>
+                  </div>
+                  <button type="button" class="w-full py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="h-full bg-surface-container border border-outline rounded overflow-hidden flex flex-col justify-between">
+              <div class="aspect-square relative bg-surface-container-low border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC7uIzlqu1uGgQw5ltk3FQI8iLYRVIE9fKmNz8SdorqENMdUTwKTBQ-ojzrAyzT4AW6lGgRqZ1I8LRvcJt3iSw8GobTkU0sdT4GM-SzqpDzv14l_u3qUCCuqRg2xEXk6VbjdghPIvllCCzfC84xbnPS_dJYqBmp5VrI4llv9FUgDXd9T3-mBF-vv6O1phh-oMb2D8ZbDx9lc5MlH_KgVRc6cH9larz_qZhmwiARrcyeEUjvA" alt="AF-02 Deep Concave" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface/85 backdrop-blur-md border border-outline font-mono text-mono-sm text-on-surface">360° Spin</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-headline text-headline-md uppercase text-on-surface">AF-02 Concave</h3>
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums">$1,450</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-crimson-glow">EMI $120/mo • Exchange -$260</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Forged • 5x120 • ET22 • 8.9 kg</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" class="py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:border-on-surface">360° View</button>
+                    <a href="#visualizer" class="py-2 rounded border border-outline-variant text-on-surface font-label text-label-md text-center hover:border-primary">Try in AI</a>
+                  </div>
+                  <button type="button" class="w-full py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="h-full bg-surface-container border border-outline rounded overflow-hidden flex flex-col justify-between">
+              <div class="aspect-square relative bg-surface-container-low border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsm9MujD9pG3w5_tvk2YMolIqvwKhoz_g0i_CNzNkguRKmX3A--qQowAiPTes0NCuRcxsKBL4ZmEYxFSSrB6jgoiDhF7qDgfBEwcnucQ7_anS3gBlZhPTdaPk04ng9dZojqrOdkVgXibaFAnMzg9QZ4QVcsc2dA70m5VpPV16u1psfp91rijiUdB2LH8-vPHqVbAMfZXXQathZGeMlIEMpJUYHyzWy8zAih535q-XDFzJtvTY" alt="AF-03 Flow GT" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface/85 backdrop-blur-md border border-outline font-mono text-mono-sm text-on-surface">360° Spin</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-headline text-headline-md uppercase text-on-surface">AF-03 Flow GT</h3>
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums">$960</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-crimson-glow">EMI $80/mo • Exchange -$180</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Flow • 5x114.3 • ET38 • 9.2 kg</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" class="py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:border-on-surface">360° View</button>
+                    <a href="#visualizer" class="py-2 rounded border border-outline-variant text-on-surface font-label text-label-md text-center hover:border-primary">Try in AI</a>
+                  </div>
+                  <button type="button" class="w-full py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="h-full bg-surface-container border border-outline rounded overflow-hidden flex flex-col justify-between">
+              <div class="aspect-square relative bg-surface-container-low border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDw6eBGJ1Uq-TAjl0SXzFAOEIicG8uItVDL5Z_R6H1gDrBeePGs8o3ppoXsqWvxWAokjjHgQ4l_R0FoYjwCEvJ1PNVpxfEMouQBYjcgMosaedqyf-15SwXSuZdFA5DFIkmLcgpvOYWtjPI_W4iFa-HtcPBXb7GVkHdS2h79gXEpnXweNuOeBVtEMpmL5WgM_92l8vLqTwrB8W5E-caSBS0O5lngfc91hUopry37aGZmeyqOWg" alt="AF-04 Trail X" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface/85 backdrop-blur-md border border-outline font-mono text-mono-sm text-on-surface">360° Spin</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-headline text-headline-md uppercase text-on-surface">AF-04 Trail X</h3>
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums">$1,120</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-crimson-glow">EMI $93/mo • Exchange -$210</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Forged • 6x139.7 • ET00 • 11.4 kg</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" class="py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:border-on-surface">360° View</button>
+                    <a href="#visualizer" class="py-2 rounded border border-outline-variant text-on-surface font-label text-label-md text-center hover:border-primary">Try in AI</a>
+                  </div>
+                  <button type="button" class="w-full py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- UNSPRUNG WEIGHT & DRIVING DYNAMICS -->
+      <section class="py-section border-b border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-8">
+          <div>
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-crimson-glow">Performance Telemetry</span>
+            <h2 class="font-headline text-headline-lg uppercase text-on-surface">Unsprung Weight &amp; Driving Dynamics</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-surface-container border border-outline rounded p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-on-surface">Stock Cast Alloy</span>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">12.8 kg</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+                <div class="h-full bg-on-surface-variant" style="width: 100%;"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Baseline rotational inertia, braking distance, and fuel economy.</p>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-on-surface">Apex Flow Formed</span>
+                <span class="font-mono text-mono-md text-metallic-highlight tabular-nums">9.2 kg (-28%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+                <div class="h-full bg-metallic-highlight" style="width: 72%;"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Sharper turn-in response and +6% faster 0–100 km/h pickup.</p>
+            </div>
+
+            <div class="bg-surface-container border-2 border-primary rounded p-6 flex flex-col gap-4 shadow-[0_0_24px_rgba(229,9,20,0.2)]">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-on-surface">Apex 6061-T6 Forged</span>
+                <span class="font-mono text-mono-md text-crimson-glow tabular-nums">8.4 kg (-34%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+                <div class="h-full bg-primary" style="width: 65%;"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Maximum braking stability, track durability, and peak efficiency.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REAL CUSTOMER BUILDS -->
+      <section id="builds" class="py-section border-b border-outline bg-surface-container-low">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-sm uppercase tracking-wider text-crimson-glow">Verified Fitments</span>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">Real Customer Builds</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">All</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md">SUVs</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md">Sedans</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md">Hatchbacks</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md">Sports Cars</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="bg-surface-container border border-outline rounded overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBd9JO_qIy3SOeIvtbTfB8HoCWJIscCAi7NLKmxDOiXaCezLrDJw4-EVwEGdMoZhp5pzwREcOhIF_5MPKevQoz5la_e-VvFMnPuiroPRoS6b9pX9AyXfs1izoXpXKGG_r8nZAkNLeKDI6qVmvC5AGrRGkXB_f62esr5Bm8dxeouOlun86Y1GTyVsmkMxINU2vnsnvyBZbt2rN5-e2QQcLopXqn8Xeq39-tUWn88KuYlGMmxyg" alt="Performance SUV on AF-02 Deep Concave wheels" class="w-full aspect-video object-cover">
+              <div class="p-4 flex flex-col gap-1.5">
+                <h3 class="font-title text-title-md text-on-surface">Porsche Cayenne Turbo GT</h3>
+                <p class="font-mono text-mono-sm text-crimson-glow">AF-02 Concave • 22x10.5 ET25</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Flush fender fitment with zero rubbing on air suspension.</p>
+              </div>
+            </article>
+            <article class="bg-surface-container border border-outline rounded overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrNS5VSaJAy88DPvvFF2sXhO_jJ16j131MZFy0n-SYtlMXOhuv6zCyJIAGsPA2JknsueTRV6MJ6ZMMnbWPWKcUPNgp73JuCBTrxIXgh6c1oDUMAsXlQOsYkyUQaog5mOR0jOOw-8dJO4Sua2UQQa1Rj8wp2dX4ul-sxVvlffXuE8ohEevG0upTeSRpro1JkveRl31sAL0mQMwdRgr1SVK_SDuj79GHJm48iumMLADN1fR5USA" alt="Sport Sedan on AF-01 Monoblock wheels" class="w-full aspect-video object-cover">
+              <div class="p-4 flex flex-col gap-1.5">
+                <h3 class="font-title text-title-md text-on-surface">BMW M3 Competition (G80)</h3>
+                <p class="font-mono text-mono-sm text-crimson-glow">AF-01 Monoblock • 20x10 / 20x11</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Clears M Carbon Ceramic brakes with 5mm extra clearance.</p>
+              </div>
+            </article>
+            <article class="bg-surface-container border border-outline rounded overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBowRyhI6Z_x__MsbdYQZx17wcJLT5ESfVIp2K0AkKHDWVE2wMFTPTzlr8Br7RH8No2jneZf3_bpXPNOUNCHdxyhD9PeqpE2jeXgDM1Ur4cj1_DZRkSwdj42XEyCcIqsge3opKi3asc_HbglKs8wuoAh27_zBoi7Wn4RgNs8ZwhSmWcu26sR3_3frFcQqWgcMs5Fq_LlxwwWuHWBPcFosDdbI7Kq9eYgEdxFT0j925Y2pZWxqMu" alt="Hot Hatchback on AF-03 Flow GT wheels" class="w-full aspect-video object-cover">
+              <div class="p-4 flex flex-col gap-1.5">
+                <h3 class="font-title text-title-md text-on-surface">VW Golf R (Mk8)</h3>
+                <p class="font-mono text-mono-sm text-crimson-glow">AF-03 Flow GT • 19x8.5 ET42</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Dropped 3.1 kg per corner for autocross responsiveness.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEALER & FITMENT LOCATOR -->
+      <section id="dealers" class="py-section border-b border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-sm uppercase tracking-wider text-crimson-glow">Authorized Network</span>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">Find Nearby Fitment &amp; Alignment Centers</h2>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" placeholder="Enter PIN code or City..." class="bg-surface-container border border-outline rounded px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+              <button type="button" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Search</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-surface-container border border-outline rounded p-5 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Apex Motorsport Lab — Torrance</h3>
+                <p class="font-body text-body-sm text-on-surface-variant pt-1">Hunter Road Force Balancing • Laser 3D Alignment</p>
+              </div>
+              <button type="button" class="w-full py-2.5 rounded border border-primary text-on-surface font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors">Book Fitment Slot</button>
+            </div>
+            <div class="bg-surface-container border border-outline rounded p-5 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">TrackSpec Performance — Irvine</h3>
+                <p class="font-body text-body-sm text-on-surface-variant pt-1">Touchless Mounting • Ceramic Wheel Coating</p>
+              </div>
+              <button type="button" class="w-full py-2.5 rounded border border-primary text-on-surface font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors">Book Fitment Slot</button>
+            </div>
+            <div class="bg-surface-container border border-outline rounded p-5 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Velocity Garage — Miami</h3>
+                <p class="font-body text-body-sm text-on-surface-variant pt-1">Same-Day Installation • TPMS Programming</p>
+              </div>
+              <button type="button" class="w-full py-2.5 rounded border border-primary text-on-surface font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors">Book Fitment Slot</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4-COLUMN FOOTER -->
+    <footer class="bg-surface-container-low border-t border-outline">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase text-on-surface">Brand &amp; Quality Warranty</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">Lifetime structural warranty on all forged monoblock wheels and 3-year finish protection.</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase text-on-surface">Popular Car Fitments</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+            <li>BMW M3 / M4 / M5</li>
+            <li>Porsche 911 / Cayman GT4</li>
+            <li>Audi RS / R8</li>
+            <li>Mercedes-AMG GT</li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase text-on-surface">Calculators &amp; Guides</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+            <li>Smart Car Fitment Finder</li>
+            <li>Tyre Plus-Sizing Calculator</li>
+            <li>Offset &amp; Backspacing Guide</li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase text-on-surface">Support &amp; Exchange</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+            <li>No-Cost EMI &amp; Wheel Exchange</li>
+            <li>Authorized Dealer Locator</li>
+            <li>concierge@apexforge.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <span class="font-mono text-mono-sm text-on-surface-variant">© 2026 APEX FORGE WHEELS • TERMS • PRIVACY</span>
+          <form class="flex gap-2" onsubmit="event.preventDefault();">
+            <label for="apex-news" class="sr-only">Email</label>
+            <input id="apex-news" type="email" placeholder="driver@apexforge.com" class="bg-surface-container border border-outline rounded px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant">
+            <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('apex-slider');
+      const wrap = document.getElementById('apex-before-wrap');
+      if (slider && wrap) {
+        slider.addEventListener('input', function (e) { wrap.style.width = e.target.value + '%'; });
+      }
+      const motionBtn = document.getElementById('motion-toggle-btn');
+      const motionLabel = document.getElementById('motion-label');
+      if (motionBtn && motionLabel) {
+        motionBtn.addEventListener('click', function () {
+          const isOn = motionLabel.textContent.includes('ON');
+          motionLabel.textContent = isOn ? 'Rolling Preview: OFF' : 'Rolling Preview: ON';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

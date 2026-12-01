@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Forge Wheels — Mobile Web App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#930007',
+        'on-primary-container': '#FFDAD5',
+        'crimson-glow': '#FF5447',
+        'surface': '#08080A',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#121216',
+        'surface-container': '#19191F',
+        'surface-container-high': '#22222A',
+        'on-surface-variant': '#A1A1AA',
+        'metallic-highlight': '#D4D4D8',
+        'outline': '#2A2A35',
+        'outline-variant': '#3F3F4E',
+        'success': '#22C55E',
+        'on-success': '#000000',
+        'warning': '#FACC15',
+        'on-warning': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- MOBILE STICKY TOP HEADER -->
+    <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-2">
+        <a href="#" class="flex items-center gap-2 shrink-0">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <polygon points="18,2 34,18 18,34 2,18" stroke="#E50914" stroke-width="2" fill="#19191F"></polygon>
+            <circle cx="18" cy="18" r="6" stroke="#D4D4D8" stroke-width="1.75"></circle>
+          </svg>
+          <span class="font-display text-title-lg uppercase tracking-wider text-on-surface">APEX FORGE</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Search" class="w-9 h-9 rounded bg-surface-container border border-outline text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+          <button type="button" aria-label="Cart, 2 items" class="relative w-9 h-9 rounded bg-surface-container border border-outline text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+            <span class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center">2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- MOBILE HERO -->
+      <section class="relative overflow-hidden border-b border-outline">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw7kgpYp2uhmUrLagMf8MXCQ7GeiSLMOnn0bV7N5cJeJ1XTY4UJwB_h-MeJUihFXqVQgGP5I-ZCpo6-XAehLdVukXOXMPgO1-Zd9d3u54vo4vA2CMnol3H_qQc19q0hDCcfzuX8Cgswq-y941FlFhX4qAOBLetTqXKcL-NSfsRlxWFunQ5vm5f5klBN9CRCbnlF5x_ZrYbWIMjk2P39W1Fi9Zcw1vS_AdWFqTTRjz2niAxS9NuKZsdRJk" alt="Performance car with black and red alloy wheels" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-surface/40"></div>
+        </div>
+        <div class="relative z-10 px-gutter-md py-12 flex flex-col gap-4">
+          <span class="self-start px-2.5 py-1 rounded bg-surface-container/80 backdrop-blur-md border border-primary/60 font-mono text-mono-sm text-on-surface">LIVE CAMERA • AI STUDIO</span>
+          <h1 class="font-display text-display-xl-mobile uppercase text-on-surface text-balance">
+            SEE THE STANCE BEFORE IT HITS THE ASPHALT.
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Snap a live photo or pick from your gallery, preview AI-fitted alloy wheels, and verify exact fitment in seconds.
+          </p>
+          <div class="flex flex-col gap-2.5 pt-1">
+            <a href="#m-visualizer" class="w-full py-3 rounded bg-primary text-on-primary font-label text-label-lg text-center shadow-[0_0_24px_rgba(229,9,20,0.45)] flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+              <span>Launch AI Wheel Visualizer</span>
+            </a>
+            <a href="#m-fitment" class="w-full py-3 rounded bg-surface/75 border border-metallic-highlight text-on-surface font-label text-label-lg text-center">
+              Find Exact Car Fitment
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOBILE AI WHEEL VISUALIZER -->
+      <section id="m-visualizer" class="px-gutter-md py-8 border-b border-outline bg-surface-container-low flex flex-col gap-4">
+        <div>
+          <span class="font-mono text-mono-sm uppercase text-crimson-glow">Core Studio</span>
+          <h2 class="font-headline text-headline-lg-mobile uppercase text-on-surface">AI WHEEL VISUALIZER</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="py-2.5 px-3 rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-md flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md text-crimson-glow" aria-hidden="true">photo_camera</span>
+            <span>Live Camera</span>
+          </button>
+          <label for="m-upload" class="cursor-pointer py-2.5 px-3 rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-md flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md text-crimson-glow" aria-hidden="true">upload_file</span>
+            <span>Gallery</span>
+            <input id="m-upload" type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+
+        <div class="relative aspect-video bg-surface border border-outline rounded overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUhEmwQXCAF5Wcq3X5zpTRTyLnNtcdVU_9Yq1I1q7CCjZXRlEEm_BdRAFMfb4VaOhPWO3oDE8aQD-goBYHkxryZq1TrhU3rGI2UDV-pX8qfbs5_GeINv_exzcZNyjZ8MZJZyWh8w3U4spWPHJo6Alk7ZCyUZmTbtXVSloKgCLlZwffhwnSPYAB0F59gfZCG1sGXTMyEsVx7gKA-CMRJdkzjT6rvutNsiJSrLTB11FZKPqiW2m75hlvEdi_zA" alt="AI fitted wheels preview" class="w-full h-full object-cover">
+          <div class="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-primary" style="width: 35%;">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjy-tGNnP_nM42mzGXIijDdjRcJAtIhNMWcgfMqb-3qZLqDCgJ7sw-mVU1AVyjRwrTfV6xcpIp2sE2jN5fufTJQENceuST7EAhj8dYwTCmpdHCFvpBpHV6CfX98YadgS8OxCKBaC4lN14JyUIdapcqWCsubCSZutmzQSU_ndiEXD-E9UuIXGOP8xgrEC-NOsyiyrDp0CmnrMbFXngmf1OWdOqswbhCXx1Yhiv2vbiB20v7PsQQN51kdTj6T_4" alt="Stock car" class="w-full h-full object-cover max-w-none" style="width: 100%;">
+          </div>
+          <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-primary text-on-primary font-mono text-mono-sm">AF-01 • 20&#34;</span>
+        </div>
+
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md shrink-0">All</button>
+          <button type="button" class="px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md shrink-0">Forged</button>
+          <button type="button" class="px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md shrink-0">Flow Formed</button>
+          <button type="button" class="px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md shrink-0">Deep Concave</button>
+        </div>
+
+        <div class="bg-surface-container border-2 border-primary rounded p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3ZfNxkzudGk951weuVFfBuKlGfRUB6kIrqqjCIDkQWc_Sz-si2WRrrHyrTyNSdrwsKiTipBhoCO0kstF9WymTKCQVfLX7nG56cJUfSOpvr9JaOwJPyLu2LoQjByasmM8x1vB7XelHQeP-FxfYLDaKo2BisUMTzFzgCKx-Ai-w1Xtki-nRtqrSWizPMxCZXeyESrDiGVImFnV8Pu2d1CzKlY8ROptFrC_4XCJsldQfxeDOFw" alt="AF-01 Forged" class="w-12 h-12 rounded object-cover border border-outline">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">AF-01 Monoblock</h3>
+              <span class="font-mono text-mono-sm text-crimson-glow">$1,280 • 20&#34;</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-md">Applied</span>
+        </div>
+
+        <button type="button" class="w-full py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(229,9,20,0.45)] flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          <span>AI Generate Preview</span>
+        </button>
+      </section>
+
+      <!-- MOBILE FITMENT & CATALOG -->
+      <section id="m-fitment" class="px-gutter-md py-8 border-b border-outline flex flex-col gap-4">
+        <h2 class="font-headline text-headline-lg-mobile uppercase text-on-surface">SMART FITMENT FINDER</h2>
+        <div class="bg-surface-container border border-outline rounded p-4 flex flex-col gap-3">
+          <div class="grid grid-cols-2 gap-2">
+            <select aria-label="Make" class="bg-surface-container-low border border-outline rounded px-2.5 py-2 font-body text-body-sm text-on-surface">
+              <option>BMW</option><option>Porsche</option>
+            </select>
+            <select aria-label="Model" class="bg-surface-container-low border border-outline rounded px-2.5 py-2 font-body text-body-sm text-on-surface">
+              <option>M3 (G80)</option><option>911 GT3</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-outline font-mono text-mono-sm">
+            <div><span class="text-on-surface-variant block">PCD</span>5x112</div>
+            <div><span class="text-on-surface-variant block">Offset</span>ET20</div>
+            <div><span class="text-on-surface-variant block">Bore</span>66.6mm</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE STICKY BOTTOM NAV -->
+    <nav aria-label="Mobile navigation" class="sticky bottom-0 z-50 bg-surface/95 backdrop-blur-md border-t border-outline grid grid-cols-4 h-16">
+      <a href="#m-visualizer" class="flex flex-col items-center justify-center gap-0.5 text-crimson-glow">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+        <span class="font-label text-label-md">AI Studio</span>
+      </a>
+      <a href="#m-fitment" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+        <span class="font-label text-label-md">Fitment</span>
+      </a>
+      <a href="#m-fitment" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tire_repair</span>
+        <span class="font-label text-label-md">Catalog</span>
+      </a>
+      <a href="#m-fitment" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+        <span class="font-label text-label-md">Dealers</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

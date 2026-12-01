@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KF-01 Monoblock — Technical Specs &amp; Fitment | Kronos Forged</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'matte-black': '#0A0A0A',
+        'carbon-gray': '#141414',
+        'crimson-red': '#E50914',
+        'on-crimson-red': '#FFFFFF',
+        'crimson-glow': '#FF5447',
+        'metallic-silver': '#C8C6C5',
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#930007',
+        'on-primary-container': '#FFDAD5',
+        'surface': '#0A0A0A',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#101010',
+        'surface-container': '#141414',
+        'surface-container-high': '#1C1B1B',
+        'surface-container-highest': '#262626',
+        'on-surface-variant': '#C8C6C5',
+        'outline': '#313030',
+        'outline-variant': '#474646',
+        'success': '#22C55E',
+        'on-success': '#000000',
+        'error': '#FF5449',
+        'on-error': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['48px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .carbon-grid-bg {
+      background-image: linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%),
+                        linear-gradient(-45deg, rgba(255,255,255,0.02) 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.02) 75%),
+                        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.02) 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. STICKY NAVIGATION BAR (Exact Shell Parity) -->
+    <header class="sticky top-0 z-50 bg-surface/85 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/KronosForgedHome.html" class="flex items-center gap-3 shrink-0 group">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="text-primary">
+            <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" stroke="currentColor" stroke-width="2" fill="none"></polygon>
+            <circle cx="18" cy="18" r="6" stroke="#FFFFFF" stroke-width="1.75"></circle>
+            <line x1="18" y1="2" x2="18" y2="12" stroke="#FFFFFF" stroke-width="1.5"></line>
+            <line x1="33" y1="26" x2="23" y2="21" stroke="#FFFFFF" stroke-width="1.5"></line>
+            <line x1="3" y1="26" x2="13" y2="21" stroke="#FFFFFF" stroke-width="1.5"></line>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-headline-md tracking-wider uppercase text-on-surface" data-design-text-token="headline-md">KRONOS FORGED</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tracking-widest uppercase" data-design-text-token="mono-sm">PRECISION ALLOYS</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home/KronosForgedHome.html#collections" class="font-label text-label-lg uppercase tracking-wider text-on-surface hover:text-crimson-glow transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Wheels Collection</span>
+          </a>
+          <a href="../home/KronosForgedHome.html#visualizer" class="inline-flex items-center gap-2 font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-crimson-glow transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">AI Wheel Visualizer</span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider">
+              <span data-design-text-token="label-md">AI LIVE</span>
+            </span>
+          </a>
+          <a href="#technical-specs" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Fitment Guide</span>
+          </a>
+          <a href="../home/KronosForgedHome.html#collections" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Gallery</span>
+          </a>
+          <a href="#footer" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search wheels" class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline hover:border-metallic-silver transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+
+          <button type="button" aria-label="Shopping cart, 2 items" class="relative inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container text-on-surface border border-outline hover:border-metallic-silver transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span id="cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+              <span id="cart-count" data-design-text-token="mono-sm">2</span>
+            </span>
+          </button>
+
+          <a href="../home/KronosForgedHome.html#visualizer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider shadow-[0_0_20px_rgba(229,9,20,0.45)] hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Try On Your Car</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- BREADCRUMB BAR -->
+      <div class="border-b border-outline bg-surface-container-low">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-3.5 flex flex-wrap items-center justify-between gap-4">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant">
+            <a href="../home/KronosForgedHome.html#collections" class="inline-flex items-center gap-1.5 text-on-surface hover:text-crimson-glow transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="mono-sm">Wheels Collection</span>
+            </a>
+            <span>/</span>
+            <span>Forged Performance</span>
+            <span>/</span>
+            <span class="text-crimson-glow">KF-01 Monoblock</span>
+          </nav>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SKU: KF01-MB-6061</span>
+        </div>
+      </div>
+
+      <!-- PRODUCT DETAIL & CONFIGURATOR -->
+      <section class="py-12 lg:py-16 border-b border-outline carbon-grid-bg">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- LEFT COLUMN: Multi-Angle Studio Gallery -->
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <div class="relative aspect-square bg-surface-container border border-outline rounded-sm overflow-hidden">
+              <img id="main-wheel-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA3ZfNxkzudGk951weuVFfBuKlGfRUB6kIrqqjCIDkQWc_Sz-si2WRrrHyrTyNSdrwsKiTipBhoCO0kstF9WymTKCQVfLX7nG56cJUfSOpvr9JaOwJPyLu2LoQjByasmM8x1vB7XelHQeP-FxfYLDaKo2BisUMTzFzgCKx-Ai-w1Xtki-nRtqrSWizPMxCZXeyESrDiGVImFnV8Pu2d1CzKlY8ROptFrC_4XCJsldQfxeDOFw" alt="KF-01 Monoblock Forged Alloy Wheel Studio View" class="w-full h-full object-cover">
+              <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md border border-outline rounded-sm px-3 py-1.5 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="font-mono text-mono-sm uppercase text-on-surface" data-design-text-token="mono-sm">6061-T6 FORGED • 8.4 KG</span>
+              </div>
+            </div>
+
+            <!-- Angle Thumbnails -->
+            <div class="grid grid-cols-4 gap-3">
+              <button type="button" data-img="../../images/wheel_kf01.jpg" class="gallery-thumb aspect-square bg-surface-container border-2 border-primary rounded-sm overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3ZfNxkzudGk951weuVFfBuKlGfRUB6kIrqqjCIDkQWc_Sz-si2WRrrHyrTyNSdrwsKiTipBhoCO0kstF9WymTKCQVfLX7nG56cJUfSOpvr9JaOwJPyLu2LoQjByasmM8x1vB7XelHQeP-FxfYLDaKo2BisUMTzFzgCKx-Ai-w1Xtki-nRtqrSWizPMxCZXeyESrDiGVImFnV8Pu2d1CzKlY8ROptFrC_4XCJsldQfxeDOFw" alt="Front studio angle" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-img="../../images/wheel_kf01_angled.jpg" class="gallery-thumb aspect-square bg-surface-container border border-outline hover:border-outline-variant rounded-sm overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfu0r6dI89roQafHFTCXekgRqimmYUQlUIs9F_dD5xq7XJzTF8SCAiIr-yZdg4pM5ylpAESbfUNoNLIolhAFlWTbgkWfQ8k7JQGbAEecBh_nv8kkiS-NaY0vr8b11b9SJWdw3cIeiEDe99Ei-jDyBxY1SObxiBWvr9jgHxND4m1aeeTNW_m-1IhOUOpFBwv4ms0rZqkhjqlUpXDGJHzZSe7218pUcjXAzkZiQj-agsip6ix6mTLC9tKK7WyQ" alt="Three-quarter concave angle" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-img="../../images/wheel_kf01_closeup.jpg" class="gallery-thumb aspect-square bg-surface-container border border-outline hover:border-outline-variant rounded-sm overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9H0IyH4A8BWDWogEl-OF7Mt1QYjGs_6qC2bbc09ylIBaO-U6a00LEIqvsUaM5mfMqVrN60jK4t0ACUAJqN02m1rYWpUxPA1n4vZpR33vvQjY04TEPJ17-nxl7rESLJsA3UXgQjJFEKAZmJhoAfcU0wBw9VvBm5OQyY_fWQUPpx5asjwy-BxQAbua7U373v7c6vvxbCXtv3THQ6VHPAkEJAW1U4LHdIuz0blmf7AOyz7750EA-imOdAQ8RpkA" alt="CNC hub macro detail" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-img="../../images/car_preview_after.jpg" class="gallery-thumb aspect-square bg-surface-container border border-outline hover:border-outline-variant rounded-sm overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUhEmwQXCAF5Wcq3X5zpTRTyLnNtcdVU_9Yq1I1q7CCjZXRlEEm_BdRAFMfb4VaOhPWO3oDE8aQD-goBYHkxryZq1TrhU3rGI2UDV-pX8qfbs5_GeINv_exzcZNyjZ8MZJZyWh8w3U4spWPHJo6Alk7ZCyUZmTbtXVSloKgCLlZwffhwnSPYAB0F59gfZCG1sGXTMyEsVx7gKA-CMRJdkzjT6rvutNsiJSrLTB11FZKPqiW2m75hlvEdi_zA" alt="Fitted on Porsche 911 GT3" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Configuration & Fitment -->
+          <div class="lg:col-span-6 bg-surface-container border border-outline rounded-sm p-6 lg:p-8 flex flex-col gap-6">
+            <div class="flex flex-col gap-2 border-b border-outline pb-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm uppercase tracking-widest text-crimson-glow" data-design-text-token="mono-sm">Forged Performance Series</span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-success" data-design-text-token="mono-sm">
+                  <span class="w-2 h-2 rounded-full bg-success"></span>
+                  In Stock • Ships 48h
+                </span>
+              </div>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface" data-design-text-token="display-lg">KF-01 MONOBLOCK</h1>
+              <div class="flex items-baseline gap-3 pt-1">
+                <span class="font-mono text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$1,280</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per wheel • $5,120 set of 4</span>
+              </div>
+            </div>
+
+            <!-- Finish Selector -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Finish</span>
+                <span id="detail-finish-label" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Gloss Black / Crimson Cap</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" data-finish="Gloss Black / Crimson Cap" aria-label="Gloss Black" class="detail-swatch w-8 h-8 rounded-full border-2 border-primary ring-2 ring-primary/40" style="background-color: #111111;"></button>
+                <button type="button" data-finish="Matte Bronze" aria-label="Matte Bronze" class="detail-swatch w-8 h-8 rounded-full border border-outline-variant hover:scale-110 transition-transform" style="background-color: #7A5C3E;"></button>
+                <button type="button" data-finish="Gunmetal Grey" aria-label="Gunmetal Grey" class="detail-swatch w-8 h-8 rounded-full border border-outline-variant hover:scale-110 transition-transform" style="background-color: #4B5056;"></button>
+                <button type="button" data-finish="Brushed Silver" aria-label="Brushed Silver" class="detail-swatch w-8 h-8 rounded-full border border-outline-variant hover:scale-110 transition-transform" style="background-color: #C8C6C5;"></button>
+                <button type="button" data-finish="Crimson Red Trim" aria-label="Crimson Red Trim" class="detail-swatch w-8 h-8 rounded-full border border-outline-variant hover:scale-110 transition-transform" style="background-color: #E50914;"></button>
+              </div>
+            </div>
+
+            <!-- Diameter & Width -->
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Diameter &amp; Width</span>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                <button type="button" class="size-btn px-3 py-2 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">18x9.5&#34;</button>
+                <button type="button" class="size-btn px-3 py-2 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">19x10.5&#34;</button>
+                <button type="button" class="size-btn px-3 py-2 rounded-sm bg-primary/15 border-2 border-primary text-on-surface font-mono text-mono-sm">20x11.0&#34;</button>
+                <button type="button" class="size-btn px-3 py-2 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">21x11.5&#34;</button>
+                <button type="button" class="size-btn px-3 py-2 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">22x12.0&#34;</button>
+              </div>
+            </div>
+
+            <!-- Bolt Pattern & Offset -->
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Bolt Pattern &amp; Offset</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="pcd-btn px-3 py-2 rounded-sm bg-primary/15 border-2 border-primary text-on-surface font-mono text-mono-sm">5x112 • ET35</button>
+                <button type="button" class="pcd-btn px-3 py-2 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">5x120 • ET22</button>
+                <button type="button" class="pcd-btn px-3 py-2 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">5x114.3 • ET38</button>
+                <button type="button" class="pcd-btn px-3 py-2 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">5x130 • ET45</button>
+              </div>
+            </div>
+
+            <!-- Vehicle Fitment Verification Box -->
+            <div class="bg-surface-container-low border border-outline rounded-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">verified</span>
+                <div>
+                  <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Guaranteed Big Brake Clearance</p>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Clears 410mm carbon-ceramic &amp; 6-piston Brembo calipers</p>
+                </div>
+              </div>
+              <select aria-label="Select vehicle for fitment check" class="bg-surface-container border border-outline rounded-sm px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+                <option>Porsche 911 GT3 (992)</option>
+                <option>BMW M3 / M4 (G80/G82)</option>
+                <option>Audi RS6 Avant (C8)</option>
+                <option>Mercedes-AMG GT R</option>
+              </select>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button id="btn-add-to-cart" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-2.5 bg-primary text-on-primary px-6 py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider shadow-[0_0_24px_rgba(229,9,20,0.5)] hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+                <span id="add-cart-label" data-design-text-token="label-lg">Add Set of 4 to Cart</span>
+              </button>
+
+              <a href="../home/KronosForgedHome.html#visualizer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 bg-surface/60 text-on-surface border border-on-surface px-6 py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-lg">Try on Car</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL SPECIFICATIONS & ENGINEERING -->
+      <section id="technical-specs" class="py-section border-b border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-crimson-glow" data-design-text-token="mono-sm">Engineering Blueprint</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" data-design-text-token="headline-lg">TECHNICAL SPECIFICATIONS</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Every KF-01 Monoblock wheel is CNC-milled from a single billet of aerospace-grade aluminum and verified via finite element analysis.
+            </p>
+          </div>
+
+          <!-- Spec Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-surface-container border border-outline rounded-sm overflow-hidden">
+              <div class="px-5 py-3.5 bg-surface-container-high border-b border-outline">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Structural &amp; Material</h3>
+              </div>
+              <dl class="divide-y divide-outline">
+                <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                  <dt class="font-body text-body-md text-on-surface-variant">Alloy Composition</dt>
+                  <dd class="font-mono text-mono-md text-on-surface tabular-nums">6061-T6 Forged Aluminum</dd>
+                </div>
+                <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                  <dt class="font-body text-body-md text-on-surface-variant">Forging Press Force</dt>
+                  <dd class="font-mono text-mono-md text-on-surface tabular-nums">10,000 Metric Tons</dd>
+                </div>
+                <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                  <dt class="font-body text-body-md text-on-surface-variant">Unsprung Weight (20x11&#34;)</dt>
+                  <dd class="font-mono text-mono-md text-crimson-glow tabular-nums">8.4 kg (18.5 lbs)</dd>
+                </div>
+                <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                  <dt class="font-body text-body-md text-on-surface-variant">Max Load Rating</dt>
+                  <dd class="font-mono text-mono-md text-on-surface tabular-nums">850 kg / wheel</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-sm overflow-hidden">
+              <div class="px-5 py-3.5 bg-surface-container-high border-b border-outline">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Fitment &amp; Certification</h3>
+              </div>
+              <dl class="divide-y divide-outline">
+                <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                  <dt class="font-body text-body-md text-on-surface-variant">Available Bolt Patterns</dt>
+                  <dd class="font-mono text-mono-md text-on-surface tabular-nums">5x112 / 5x114.3 / 5x120 / 5x130</dd>
+                </div>
+                <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                  <dt class="font-body text-body-md text-on-surface-variant">Center Bore</dt>
+                  <dd class="font-mono text-mono-md text-on-surface tabular-nums">66.5 mm / 72.6 mm Hub-Centric</dd>
+                </div>
+                <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                  <dt class="font-body text-body-md text-on-surface-variant">TPMS &amp; Center Lock</dt>
+                  <dd class="font-mono text-mono-md text-on-surface tabular-nums">OEM TPMS Ready • Optional CL</dd>
+                </div>
+                <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                  <dt class="font-body text-body-md text-on-surface-variant">Track Certifications</dt>
+                  <dd class="font-mono text-mono-md text-on-surface tabular-nums">TUV • JWL • VIA Certified</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- 3 Engineering Highlights -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-sm p-6 flex flex-col gap-3">
+              <header class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-crimson-glow text-headline-md" aria-hidden="true">precision_manufacturing</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">CNC Spoke Pocketing</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Back-pad and side-spoke milling shaves 1.4 kg per corner without sacrificing lateral cornering stiffness.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-sm p-6 flex flex-col gap-3">
+              <header class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-crimson-glow text-headline-md" aria-hidden="true">speed</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Knurled Bead Seats</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Anti-slip knurling on the inner and outer bead seats prevents tire-to-wheel rotation under high-torque launches.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-sm p-6 flex flex-col gap-3">
+              <header class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-crimson-glow text-headline-md" aria-hidden="true">shield</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Lifetime Structural Warranty</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Backed by our lifetime structural integrity guarantee and 3-year powder-coat finish protection.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER (Exact Shell Parity) -->
+    <footer id="footer" class="bg-surface-container-low border-t border-outline">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <span class="font-display text-headline-md uppercase tracking-wider text-on-surface" data-design-text-token="headline-md">KRONOS FORGED</span>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+            Precision-machined aerospace-grade forged alloy wheels engineered for supercars, track builds, and luxury performance vehicles.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="px-3 py-1.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-mono text-mono-sm transition-colors duration-state-change">IG</a>
+            <a href="#" class="px-3 py-1.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-mono text-mono-sm transition-colors duration-state-change">YT</a>
+            <a href="#" class="px-3 py-1.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:border-primary font-mono text-mono-sm transition-colors duration-state-change">X</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Quick Links</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+            <li><a href="../home/KronosForgedHome.html#collections" class="hover:text-on-surface transition-colors">Wheels Collection</a></li>
+            <li><a href="../home/KronosForgedHome.html#visualizer" class="hover:text-on-surface transition-colors">AI Wheel Visualizer</a></li>
+            <li><a href="#technical-specs" class="hover:text-on-surface transition-colors">Fitment Guide</a></li>
+            <li><a href="../home/KronosForgedHome.html#collections" class="hover:text-on-surface transition-colors">Warranty &amp; Spec Sheet</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Fitment Directory</h3>
+          <div class="grid grid-cols-2 gap-2 font-body text-body-sm text-on-surface-variant">
+            <a href="../home/KronosForgedHome.html#visualizer" class="hover:text-crimson-glow transition-colors">BMW M-Series</a>
+            <a href="../home/KronosForgedHome.html#visualizer" class="hover:text-crimson-glow transition-colors">Audi RS / R8</a>
+            <a href="../home/KronosForgedHome.html#visualizer" class="hover:text-crimson-glow transition-colors">Mercedes-AMG</a>
+            <a href="../home/KronosForgedHome.html#visualizer" class="hover:text-crimson-glow transition-colors">Porsche 911 / GT</a>
+            <a href="../home/KronosForgedHome.html#visualizer" class="hover:text-crimson-glow transition-colors">Lamborghini</a>
+            <a href="../home/KronosForgedHome.html#visualizer" class="hover:text-crimson-glow transition-colors">Ferrari</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Drop Alerts &amp; Track Days</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Get notified on limited forged runs and new AI fitment releases.</p>
+          <form class="flex gap-2" onsubmit="event.preventDefault();">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" placeholder="driver@domain.com" class="flex-1 min-w-0 bg-surface-container border border-outline rounded-sm px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+            <button type="submit" class="px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider hover:bg-primary-container transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-md">Join</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="border-t border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-mono-sm text-on-surface-variant">
+          <span>© 2026 KRONOS FORGED WHEELS. ALL RIGHTS RESERVED.</span>
+          <span>ISO 9001 • JWL / VIA CERTIFIED</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const mainImg = document.getElementById('main-wheel-img');
+      document.querySelectorAll('.gallery-thumb').forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          if (mainImg) mainImg.src = thumb.getAttribute('data-img');
+          document.querySelectorAll('.gallery-thumb').forEach(function (t) {
+            t.classList.remove('border-2', 'border-primary');
+            t.classList.add('border', 'border-outline');
+          });
+          thumb.classList.remove('border', 'border-outline');
+          thumb.classList.add('border-2', 'border-primary');
+        });
+      });
+
+      const finishLabel = document.getElementById('detail-finish-label');
+      document.querySelectorAll('.detail-swatch').forEach(function (swatch) {
+        swatch.addEventListener('click', function () {
+          document.querySelectorAll('.detail-swatch').forEach(function (s) {
+            s.classList.remove('border-2', 'border-primary', 'ring-2', 'ring-primary/40');
+            s.classList.add('border', 'border-outline-variant');
+          });
+          swatch.classList.remove('border', 'border-outline-variant');
+          swatch.classList.add('border-2', 'border-primary', 'ring-2', 'ring-primary/40');
+          if (finishLabel) finishLabel.textContent = swatch.getAttribute('data-finish');
+        });
+      });
+
+      function bindSingleSelect(selector) {
+        document.querySelectorAll(selector).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll(selector).forEach(function (b) {
+              b.className = btn.className.replace('bg-primary/15 border-2 border-primary text-on-surface', 'bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface');
+            });
+            btn.className = btn.className.replace('bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface', 'bg-primary/15 border-2 border-primary text-on-surface');
+          });
+        });
+      }
+      bindSingleSelect('.size-btn');
+      bindSingleSelect('.pcd-btn');
+
+      const addBtn = document.getElementById('btn-add-to-cart');
+      const addLabel = document.getElementById('add-cart-label');
+      const cartCount = document.getElementById('cart-count');
+      if (addBtn && addLabel && cartCount) {
+        addBtn.addEventListener('click', function () {
+          cartCount.textContent = String(Number(cartCount.textContent || 2) + 4);
+          addLabel.textContent = 'Added Set of 4';
+          setTimeout(function () {
+            addLabel.textContent = 'Add Set of 4 to Cart';
+          }, 1500);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
