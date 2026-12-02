@@ -10,20 +10,21 @@ export function Mark() {
 
 export function Header() {
   const [count, setCount] = useState(0);
-  const [cartOpen, setCartOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
-    const sync = () => setCount(Number(localStorage.getItem("kronos-cart-count") || 0));
+    const sync = () => {
+      try { setCount(JSON.parse(localStorage.getItem("kronos-cart") || "[]").reduce((total, item) => total + item.sets, 0)); }
+      catch { setCount(0); }
+    };
     sync(); window.addEventListener("storage", sync); window.addEventListener("kronos-cart", sync);
     return () => { window.removeEventListener("storage", sync); window.removeEventListener("kronos-cart", sync); };
   }, []);
   return <header className="topbar"><div className="topbar-inner">
     <Link className="brand" href="/"><Mark/><span><b>KRONOS FORGED</b><small>PRECISION ALLOYS</small></span></Link>
     <nav className="desktop-nav" aria-label="Primary navigation"><Link href="/wheels">Wheels Collection</Link><Link href="/visualizer">AI Wheel Visualizer <i className="new-badge">NEW</i></Link><Link href="/wheels/kf-01">Fitment &amp; Specs</Link><Link href="/contact">Contact</Link></nav>
-    <div className="header-actions"><Link className="header-cta" href="/visualizer">TRY ON YOUR CAR <span>↗</span></Link><button className="cart-button" aria-label={`Shopping cart, ${count} items`} onClick={() => setCartOpen(!cartOpen)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span className="cart-count">{count}</span></button></div>
+    <div className="header-actions"><Link className="header-cta" href="/visualizer">TRY ON YOUR CAR <span>↗</span></Link><Link className="cart-button" href="/cart" aria-label={`Shopping cart, ${count} sets`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span className="cart-count">{count}</span></Link></div>
     <button className="mobile-menu" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span/><span/></button>
     {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation"><Link href="/wheels" onClick={()=>setMenuOpen(false)}>WHEELS COLLECTION <b>↗</b></Link><Link href="/visualizer" onClick={()=>setMenuOpen(false)}>AI WHEEL VISUALIZER <b>↗</b></Link><Link href="/wheels/kf-01" onClick={()=>setMenuOpen(false)}>FITMENT &amp; SPECS <b>↗</b></Link><Link href="/contact" onClick={()=>setMenuOpen(false)}>CONTACT <b>↗</b></Link></nav>}
-    {cartOpen && <div className="cart-popover"><b>{count ? `${count} item${count === 1 ? "" : "s"} in your build` : "Your build is empty"}</b><p>{count ? "Your forged setup is ready to review." : "Configure your first set of Kronos wheels."}</p><Link href={count ? "/wheels/kf-01" : "/wheels"} onClick={() => setCartOpen(false)}>{count ? "REVIEW BUILD ↗" : "EXPLORE WHEELS ↗"}</Link></div>}
   </div></header>;
 }
 
@@ -49,16 +50,24 @@ export function WheelArt({ variant = 0, finish = "#b8b9b6", className = "" }) {
   </svg>;
 }
 
-export function WheelCard({ index = 0, name, type, price, href = "/wheels/kf-01" }) {
+export function WheelCard({ index = 0, name, type, price, href }) {
   const [finish, setFinish] = useState("#b8b9b6");
   const alloy = ALLOY_CATALOG[((index % ALLOY_CATALOG.length) + ALLOY_CATALOG.length) % ALLOY_CATALOG.length];
   const label = name || alloy.name;
-  return <article className="wheel-card"><Link className="wheel-card-image" href={href}><span className="card-index">0{index + 1} / FORGED SERIES</span><img className="catalog-wheel-photo" src={alloy.imageUrl} alt={`${label} alloy wheel reference`}/><span className="view-product">VIEW DETAILS <b>↗</b></span></Link><div className="wheel-card-info"><div><Link href={href} className="card-name">{label}</Link><span className="card-type">{type || alloy.spokeStyle.toUpperCase()}</span></div><b className="card-price">{price || `₹${alloy.priceInr.toLocaleString("en-IN")}`}</b></div><div className="card-bottom"><div className="tiny-swatches"><button aria-label="Satin titanium" onClick={()=>setFinish("#b8b9b6")} style={{"--sw":"#b8b9b6"}}/><button aria-label="Satin black" onClick={()=>setFinish("#45474a")} style={{"--sw":"#45474a"}}/><button aria-label="Brushed bronze" onClick={()=>setFinish("#9b8060")} style={{"--sw":"#9b8060"}}/></div><span>{alloy.sizes[0]} – {alloy.sizes[alloy.sizes.length - 1]}</span></div></article>;
+  const productHref = href || `/wheels/${alloy.id}`;
+  return <article className="wheel-card"><Link className="wheel-card-image" href={productHref}><span className="card-index">0{index + 1} / FORGED SERIES</span><img className="catalog-wheel-photo" src={alloy.imageUrl} alt={`${label} alloy wheel reference`}/><span className="view-product">VIEW DETAILS <b>↗</b></span></Link><div className="wheel-card-info"><div><Link href={productHref} className="card-name">{label}</Link><span className="card-type">{type || alloy.spokeStyle.toUpperCase()}</span></div><b className="card-price">{price || `₹${alloy.priceInr.toLocaleString("en-IN")}`}</b></div><div className="card-bottom"><div className="tiny-swatches"><button aria-label="Satin titanium" onClick={()=>setFinish("#b8b9b6")} style={{"--sw":"#b8b9b6"}}/><button aria-label="Satin black" onClick={()=>setFinish("#45474a")} style={{"--sw":"#45474a"}}/><button aria-label="Brushed bronze" onClick={()=>setFinish("#9b8060")} style={{"--sw":"#9b8060"}}/></div><span>{alloy.sizes[0]} – {alloy.sizes[alloy.sizes.length - 1]}</span></div></article>;
 }
 
-export function AddToBuild({ label = "ADD TO BUILD", className = "primary-button" }) {
+export function AddToBuild({ label = "ADD TO BUILD", className = "primary-button", item = ALLOY_CATALOG[0], size = item.sizes[0], finish = item.finishes[0].name }) {
   const [added, setAdded] = useState(false);
-  function add() { const next = Number(localStorage.getItem("kronos-cart-count") || 0) + 1; localStorage.setItem("kronos-cart-count", String(next)); window.dispatchEvent(new Event("kronos-cart")); setAdded(true); }
+  function add() {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("kronos-cart") || "[]"); } catch { cart = []; }
+    cart.push({ id: `${item.id}-${Date.now()}`, alloyId: item.id, name: item.name, code: item.code, imageUrl: item.imageUrl, priceInr: item.priceInr, size, finish, sets: 1 });
+    localStorage.setItem("kronos-cart", JSON.stringify(cart));
+    window.dispatchEvent(new Event("kronos-cart"));
+    setAdded(true);
+  }
   return <button className={className} onClick={add}>{added ? "ADDED TO BUILD ✓" : label}<span>↗</span></button>;
 }
 
